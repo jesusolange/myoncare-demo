@@ -1145,7 +1145,7 @@ class InterfaceError extends Error {
 function normalizeExtraction(input, source) {
   if (input && Object.hasOwn(input, 'extraction')) input = input.extraction;
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new InterfaceError('jsonObject');
-  // Versioned envelopes share this shape in both 1.0.0 and 1.1.0.
+  // Versioned envelopes share this shape in 1.0.0, 1.1.0 and 1.2.0.
   if (Object.hasOwn(input, 'data')) {
     if (input.data !== null && (typeof input.data !== 'object' || Array.isArray(input.data))) {
       throw new InterfaceError('jsonData');
@@ -1436,7 +1436,7 @@ function cameraNote() {
 function drawGate() {
   gate.setAttribute('aria-label', t('scanDialog'));
   if (gStep === 'welcome') {
-    gateBody.innerHTML = `<div class="gate-body">${art('camera', 'section-art')}<h2>${t('yourLetter')}</h2><p>${t('scanPrivacy')}</p>
+    gateBody.innerHTML = `<div class="gate-body">${art('camera', 'section-art')}<h2>${t('yourLetter')}</h2><p>${t('scanPrivacy')}</p>${apiBase ? `<p class="public-demo-notice"><strong>${t('publicDemoNotice')}</strong></p>` : ''}
       <div class="gsteps"><div class="gstep"><i>1</i>${t('scanYourLetter')}</div><div class="gstep"><i>2</i>${t('checkIdentity')}</div><div class="gstep"><i>3</i>${t('readByPage')}</div></div><div class="gspacer"></div>
       <button class="gbtn" data-g="scan">${icon('camera')} ${t('scanLetter')}</button><button class="gbtn alt" data-g="file">${icon('upload')} ${t('uploadFile')}</button><button class="gbtn alt" data-g="sample">${t('trySample')}</button>${env ? `<button class="gbtn ghost" data-g="cancel">${t('cancel')}</button>` : ''}</div>`;
   } else if (gStep === 'cam') {
