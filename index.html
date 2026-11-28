@@ -1,0 +1,1976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title data-i18n="pageTitle"></title>
+<meta name="theme-color" content="#ffffff"/>
+<link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
+<style>
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.main{max-width:var(--content-width);margin:auto;padding:24px 16px calc(96px + env(safe-area-inset-bottom));min-width:0}
+.tag{font-size:0.834rem;background:#fff2df;border:1px solid #e5d7b4;border-radius:30px;padding:6px 12px;color:#7d5e25;font-weight:720;white-space:nowrap}
+.tag.ok{background:#e0f6e8;border-color:#bfe5cd;color:#146039}
+.title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4vw,46px);letter-spacing:-1.6px;line-height:1.1;margin:6px 0 8px}
+.subtitle{color:#625f8b;margin:0 0 22px;max-width:740px}
+.panel{border:1px solid #dad8ef;background:#fff;border-radius:var(--card-radius);padding:24px;box-shadow:0 9px 28px rgba(17,45,34,.035)}
+.panel h2{font-size:1.1111rem;line-height:1.25;letter-spacing:-.4px;margin:0 0 12px}
+/* release letter */
+.stage{overflow:hidden;border-radius:var(--card-radius);touch-action:auto}
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:4px}
+.arrow{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #c0bce8;background:#fff;color:#140d5d;display:grid;place-items:center}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.dot{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;padding:0;color:var(--button-ink)}
+.dot::before{content:"";width:12px;height:12px;border-radius:12px;border:2px solid currentColor;box-sizing:border-box}
+.dot.on::before{width:24px;background:currentColor}
+.stepname{font-size:0.834rem;color:#5e5a92;font-weight:700;text-align:center;margin-top:8px}
+
+/* hero / grids */
+.hero{display:grid;gap:16px}
+.hello{font-family:Georgia,serif;font-size:clamp(28px,3.4vw,40px);letter-spacing:-1.2px;margin:0;line-height:1.15}
+.hello small{display:block;font-family:Inter,sans-serif;font-size:0.834rem;letter-spacing:1.4px;text-transform:uppercase;color:#5e5a92;font-weight:800;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fact{display:flex;gap:12px;align-items:center;background:#f1f0fb;border-radius:18px;padding:12px 16px;min-width:0}
+.fact .ic{font-size:1.3333rem;background:#dbd8f6;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.fact .lb{font-size:0.834rem;text-transform:uppercase;letter-spacing:1px;color:#4d4885;font-weight:750}
+.fact .vl{font-weight:650;overflow-wrap:break-word;font-size:0.834rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card h3{font-size:0.9444rem;margin:0 0 12px;letter-spacing:-.3px}
+.kv{display:grid;grid-template-columns:minmax(140px,max-content) minmax(0,1fr);gap:8px 12px;font-size:0.834rem;margin:0}
+.kv dt{color:#4d4885;font-size:0.834rem;text-transform:none;letter-spacing:normal;overflow-wrap:normal;word-break:keep-all;font-weight:750;padding-top:3px}
+.kv dd{margin:0;font-weight:600;overflow-wrap:break-word}
+.doc{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.avatar{width:48px;height:48px;flex:none;border-radius:50%;background:#dbd8f6;display:grid;place-items:center;font-size:1.4444rem}
+.muted{color:#625e8c}
+.na{color:#625e76;font-weight:500;font-style:italic}
+.sub{font-size:0.834rem;text-transform:uppercase;letter-spacing:1.1px;color:#4d4885;font-weight:800;margin:16px 0 8px}
+.sub:first-child{margin-top:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:5px 11px;background:#eeedf7;color:#393470;font-size:0.834rem;font-weight:650}
+.chip.confirmed{background:#e0f6e8;color:#146039}.chip.suspected{background:#fff3d4;color:#785b18}.chip.historical{background:#eceff3;color:#4c5a68}.chip.unclear{background:#f4ece8;color:#7a5445}
+.chip.final{background:#e0f6e8;color:#146039}.chip.provisional{background:#fff3d4;color:#785b18}
+.chip.warn{background:#fff1ea;color:#92452a}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:3px 0}
+.src{display:inline-block;margin-left:6px;width:17px;height:17px;border-radius:50%;background:#dbd8f6;color:#146039;font-size:0.834rem;font-weight:800;text-align:center;line-height:17px;cursor:help;vertical-align:middle}
+.src .icon{width:15px;height:15px;vertical-align:middle}
+
+/* accordions */
+details.acc{border:1px solid #dcdaf0;border-radius:var(--card-radius);background:#fff;overflow:hidden}
+details.acc>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:750;font-size:0.9444rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc:not([open])>summary .icon-minus,details.acc[open]>summary .icon-plus{display:none}
+details.acc[open]>summary{border-bottom:1px solid #e9e8f5;background:#f7f6fd}
+details.acc .body{padding:8px 16px 16px}
+.count{font-size:0.834rem;background:#e1dff7;color:#146039;border-radius:20px;padding:2px 9px;margin-left:8px;font-weight:700}
+
+/* medication (from medication-guide.html) */
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 16px}
+.filter{border:1px solid #d6d4ed;background:#fff;padding:8px 14px;border-radius:99px;white-space:nowrap;font-size:0.834rem;color:#3d3968}.filter.on{background:#150e64;color:#fff;border-color:#150e64}
+.meds{display:grid;gap:16px}
+.med{background:#fff;border:1px solid #dcdaf0;border-radius:var(--card-radius);padding:12px;box-shadow:0 8px 20px rgba(17,45,34,.025)}
+.kicker{color:#1e148c;font-size:0.834rem;font-weight:750;text-transform:uppercase}
+.med h3{margin:4px 0;font-size:1.1111rem;letter-spacing:-.5px}.med p{margin:2px 0;font-size:0.834rem}
+.guide{background:#f0effa;border:1px solid #d7d5f1;border-radius:16px;padding:12px 16px;margin-top:12px;font-size:0.834rem}.guide h4{margin:0 0 4px}.guide ol{margin:8px 0 0;padding-left:22px;color:#312c67}
+.tip{color:#423d76;background:#e9e7f9;padding:12px 16px;border-radius:16px;font-size:0.834rem}.tip strong{color:#130c57}
+.empty{display:grid;justify-items:center;gap:8px;border:1px dashed var(--empty-border);border-radius:var(--card-radius);padding:24px 16px;color:#555182;text-align:center;font-size:0.834rem}
+.empty p{margin:0}
+.empty-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--lavender);color:var(--button-ink)}
+.empty-icon .icon{width:24px;height:24px}
+
+
+dialog{border:0;border-radius:24px;box-shadow:0 25px 100px #102f2a40;width:min(760px,95vw);padding:24px}dialog::backdrop{background:#152c286b}
+dialog h2{margin:0 0 8px;font-size:1.2222rem}dialog p{margin:5px 0 12px;color:#5d5986;font-size:0.834rem}
+textarea{width:100%;min-height:300px;resize:vertical;display:block;padding:14px;border:1px solid #c2bfe3;border-radius:11px;background:#f6f5fc;color:#100a49;font-family:ui-monospace,monospace;font-size:0.834rem}
+.dialogbuttons{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.err{color:#a3482e;font-size:0.834rem;min-height:18px}
+[hidden],.hidden{display:none!important}
+@media(max-width:600px){
+  .facts,.cols{grid-template-columns:minmax(0,1fr)}
+  .panel{padding:16px}
+  .kv{grid-template-columns:minmax(75px,auto) minmax(0,1fr)}
+}
+/* intro, scanner and identity check (after the simulator's scan flow) */
+.gate{position:fixed;inset:0;z-index:50;background:#eceaf8;display:grid;place-items:safe center;padding:16px;overflow:auto}
+.gate[hidden]{display:none}
+.gate-card{width:100%;max-width:400px;background:#f8f7fe;border-radius:32px;box-shadow:0 12px 34px rgba(22,22,29,.22);overflow:hidden;position:relative;min-height:600px;display:flex;flex-direction:column}
+.gate-bar{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#eceaf8;border-bottom:1px solid #dcd9ee;font-weight:700}
+#gateBody{display:flex;flex-direction:column;flex:1;position:relative;min-width:0}
+.gate-body{flex:1;display:flex;flex-direction:column;padding:16px;gap:16px}
+.gate h2{font-size:1.2222rem;margin:0;font-weight:800;letter-spacing:-.02em}.gate p{margin:0;color:#444;font-size:0.834rem;line-height:1.45}
+.gsteps{display:grid;gap:8px;margin:8px 0}.gstep{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(22,22,29,.06);font-size:0.834rem;font-weight:600}
+.gstep i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#e6e4f6;color:#3730a3;display:grid;place-items:center;font-size:0.834rem;font-weight:800;flex-shrink:0}
+.gbtn{display:block;width:100%;height:46px;border-radius:23px;border:0;font-weight:700;font-size:0.834rem;background:#0d0d12;color:#fff}
+.gbtn.alt{background:#fff;color:#111;border:1.5px solid #111}.gbtn.ghost{background:transparent;color:#3730a3;height:auto;text-decoration:underline}
+.gspacer{flex:1}
+.gate-body>.section-art{width:104px;height:96px;align-self:center}
+.cam{position:relative;flex:1;min-height:380px;background:radial-gradient(circle at 50% 40%,#3a3a42,#17171b);display:grid;place-items:center;overflow:hidden}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .paper{width:200px;height:276px;background:#fbfbf8;border-radius:3px;padding:14px 12px;transform:rotate(-2deg);box-shadow:0 6px 18px rgba(0,0,0,.5);color:#222;font:7.5px/1.4 Georgia,serif;overflow:hidden}
+.cam .paper b{font:700 10px sans-serif;display:block;margin-bottom:6px}.cam .paper u{display:block;height:4px;background:#d8d8d2;margin:5px 0;text-decoration:none}
+.camhint{position:absolute;top:12px;left:0;right:0;text-align:center;color:#fff;font-size:0.834rem;padding:0 22px;z-index:2}
+.brk{position:absolute;width:28px;height:28px;border:3px solid #fff;opacity:.9;z-index:2}.brk.tl{top:44px;left:34px;border-right:0;border-bottom:0}.brk.tr{top:44px;right:34px;border-left:0;border-bottom:0}.brk.bl{bottom:96px;left:34px;border-right:0;border-top:0}.brk.br{bottom:96px;right:34px;border-left:0;border-top:0}
+.shutter{display:grid;place-items:center;color:#160f66;position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:#fff;border:4px solid #8b8b93;z-index:3}
+.scanline{position:absolute;left:46px;right:46px;height:3px;background:#4ade80;box-shadow:0 0 14px 4px rgba(74,222,128,.7);top:60px;z-index:3;animation:sweep 1.3s ease-in-out 1}
+@keyframes sweep{0%{top:60px}50%{top:calc(100% - 110px)}100%{top:60px}}
+.camfoot{display:grid;gap:8px;padding:12px 16px 16px;background:#f8f7fe}
+.camfoot .page-count{color:inherit;font-weight:700}
+.page-hint{padding:12px 16px}
+.page-tray{display:grid;grid-template-columns:repeat(auto-fill,84px);gap:12px;list-style:none;margin:4px 0 0;padding:8px 8px 0 0}
+.page-tray li{position:relative;width:84px;height:112px;border-radius:10px;background:#fff;border:1px solid #dcd6fb;box-shadow:0 2px 6px rgba(22,22,29,.12)}
+.page-tray img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.page-number{position:absolute;bottom:6px;left:6px;min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px;border-radius:999px;background:#0d0d12;color:#fff;font-size:.8rem;font-weight:800}
+/* Small visible circle in the corner, but a 48px touch area */
+.page-remove{position:absolute;top:-14px;right:-14px;width:48px;height:48px;border:0;background:transparent;color:#fff;font-size:1rem;display:grid;place-items:center;padding:0}
+.page-remove::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#0d0d12;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.page-remove > *, .page-remove{z-index:1}
+.page-remove{isolation:isolate}
+.page-remove::before{z-index:-1}
+.page-remove:focus-visible{outline:3px solid #5b3df5;outline-offset:-4px;border-radius:50%}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:8}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:100%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px 20px;box-shadow:0 -8px 24px rgba(0,0,0,.25);z-index:9;display:grid;gap:8px}
+.sheet h4{font-size:1rem;font-weight:700;margin:0 0 2px}.sheet dl{display:grid;grid-template-columns:100px 1fr;gap:8px 10px;margin:0 0 6px;font-size:0.834rem}.sheet dt{color:#666}.sheet dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.ptable{overflow:auto;max-height:60vh;background:#fff;border:1px solid #dcdaef;border-radius:20px}.ptable table{border-collapse:collapse;width:100%;font-size:0.834rem;table-layout:fixed;overflow-wrap:anywhere}.ptable th{position:sticky;top:0;background:#eceaf8;color:#282550;text-align:left;padding:10px 6px}.ptable td{padding:9px 12px;border-top:1px solid #eceaf8;vertical-align:top}.ptable .pn{color:#6e6a99;font-size:0.834rem;margin-top:2px}.chip.pf{cursor:pointer;border:1px solid #dcdaef;background:#fff}.chip.pf.on{background:#4338ca;color:#fff}
+
+@media(max-width:600px){
+  .ptable :is(th,td){padding:8px 4px}
+  .ptable th:last-child{width:24%}
+  .ptable .chip{max-width:100%;padding-inline:4px}
+}
+
+.main{overflow-wrap:anywhere}
+.title,.hello{font-family:inherit;font-weight:800;letter-spacing:-.03em}
+.bottombar .icon,.shutter .icon{width:24px;height:24px}
+.fact .icon,.avatar .icon,.arrow .icon{width:24px;height:24px}
+.main:focus,.main:focus-visible{outline:none}
+.bottombar{position:fixed;inset:auto 0 0;z-index:5;background:#fff;border-top:1px solid #e9e7ee;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+.tab-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:var(--content-width);margin:auto}
+.bottombar button{border:0;background:transparent;color:#65656d;font-weight:650;display:grid;justify-items:center;gap:4px;padding:4px 0}
+.screen-title,.slidehead h1{margin:0;font-size:1.5556rem;letter-spacing:-.03em;line-height:1.2}
+.slidehead p{margin:8px 0 12px}
+.screen-stack{display:grid;gap:16px;min-width:0}
+dialog .screen-header{margin-bottom:8px}
+dialog .screen-header h2{margin:0}
+.kv a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+:is(.filter,.gbtn,.tag){display:inline-flex;align-items:center;gap:4px}
+.gbtn{justify-content:center;gap:8px}
+details.acc>summary:focus-visible,.bottombar button:focus-visible{outline-offset:-4px}
+#tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{white-space:normal}
+</style>
+</head>
+<body>
+<svg class="guide-room" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="room-wall" x2="1" y2=".8">
+      <stop stop-color="#e6dbce"/><stop offset=".48" stop-color="#f9f5ec"/><stop offset="1" stop-color="#eae1d5"/>
+    </linearGradient>
+    <linearGradient id="room-sky" x2="0" y2="1">
+      <stop stop-color="#d3e3e9"/><stop offset="1" stop-color="#fbf4e5"/>
+    </linearGradient>
+    <linearGradient id="room-oak" x2="0" y2="1">
+      <stop stop-color="#dac3a6"/><stop offset="1" stop-color="#ecd8bd"/>
+    </linearGradient>
+    <linearGradient id="room-sheer">
+      <stop stop-color="#fff" stop-opacity=".85"/><stop offset=".42" stop-color="#fdf9f0" stop-opacity=".48"/>
+      <stop offset=".73" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#eee6d9" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="room-rays" x2=".65" y2="1">
+      <stop stop-color="#fff6d9" stop-opacity=".86"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="room-glow">
+      <stop stop-color="#fff7d9" stop-opacity=".74"/><stop offset="1" stop-color="#fff7d9" stop-opacity="0"/>
+    </radialGradient>
+    <g id="room-window">
+      <path d="M0 0h230v552H0Z" fill="#d9d4c9"/>
+      <path d="M9 9h212v533H9Z" fill="url(#room-sky)"/>
+      <path d="M9 336 62 318v-15h55v12l63 15v212H9Z" fill="#e5dbca"/>
+      <path d="M180 375l41-19v186h-41Z" fill="#d9d7cd"/>
+      <path d="M34 358h10m28 0h10m34 0h10m28 0h10M34 391h10m28 0h10m34 0h10m28 0h10M34 424h10m28 0h10m34 0h10m28 0h10" stroke="#bfbaac" stroke-width="8"/>
+      <path d="M9 510q38-48 97-21t115-18v71H9Z" fill="#c5cfbb"/>
+      <path d="M115 7v538M7 112h216M7 221h216M7 330h216M7 438h216" stroke="#fcfaf4" stroke-width="8"/>
+      <path d="M8 8h214v536H8Z" fill="none" stroke="#fffdfa" stroke-width="12"/>
+      <path d="M104 317v25m22-25v25" stroke="#a9a69b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="room-curtain">
+      <path d="M0 0h91C81 114 97 231 74 353S57 500 81 572c-18 18-72 21-91 5C8 498-1 464 2 358S15 105 0 0Z" fill="url(#room-sheer)"/>
+      <path d="M23 3c12 111 5 243-2 354S24 516 9 576M46 3c10 118 6 250-6 358S35 511 45 579M69 3c-5 108 9 234-9 360S47 515 64 571" fill="none" stroke="#fffdf8" stroke-width="5" opacity=".6"/>
+    </g>
+    <g id="room-small-plant">
+      <path d="M0 0q0-29-17-48M0-5q4-40 18-56M1-11q10-15 24-17" fill="none" stroke="#677f69" stroke-width="2"/>
+      <path d="M-9-34q-23-2-26-24 22 1 26 24M7-34q-5-27 15-35 7 21-15 35M9-19q9-21 29-17-9 18-29 17M-3-18q-23 1-29-16 22-2 29 16" fill="#8ca58a"/>
+      <path d="M-19-6h38L13 23q-13 6-26 0Z" fill="currentColor"/>
+      <path d="M-20-6h40" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <path d="M0 0h1440v900H0Z" fill="url(#room-wall)"/>
+  <path d="M0 666h1440v234H0Z" fill="url(#room-oak)"/>
+  <path d="M0 655h1440v12H0Z" fill="#faf5ed"/>
+  <path d="M97 667-48 900m319-233L153 900m292-233-72 233m246-233-36 233m201-233 24 233m146-233 66 233m100-233 124 233m53-233 148 233M0 730h1440M0 804h1440" fill="none" stroke="#b89c81" stroke-opacity=".26" stroke-width="2"/>
+  <ellipse cx="714" cy="763" rx="604" ry="126" fill="url(#room-glow)"/>
+
+  <!-- French windows and translucent curtains -->
+  <use href="#room-window" x="319" y="89"/>
+  <use href="#room-window" x="605" y="89"/>
+  <use href="#room-window" x="891" y="89"/>
+  <path d="M282 68h879" stroke="#8f8275" stroke-width="5" stroke-linecap="round"/>
+  <use href="#room-curtain" x="288" y="73"/>
+  <use href="#room-curtain" transform="translate(570 73) scale(.8 1)"/>
+  <use href="#room-curtain" transform="translate(891 73) scale(-.75 1)"/>
+  <use href="#room-curtain" transform="translate(1148 73) scale(-1 1)"/>
+  <path d="M356 667h168L469 900H74Zm280 0h181l171 233H635Zm290 0h166l330 233h-330Z" fill="url(#room-rays)"/>
+  <path d="m437 667-93 233m374-233 68 233m208-233 261 233" fill="none" stroke="#ead1a8" stroke-opacity=".4" stroke-width="5"/>
+
+  <!-- Rust armchair -->
+  <ellipse cx="524" cy="752" rx="116" ry="18" fill="#aa846d" opacity=".21"/>
+  <path d="m456 688-12 64m141-63 13 62m-122-57-3 34m95-34 4 35" stroke="#94735b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M444 655v-62q0-59 77-59t77 59v62Z" fill="#ae715d"/>
+  <path d="M455 647v-52q0-49 66-49t66 49v52Z" fill="#c58d77"/>
+  <path d="M440 612q-24 2-20 45l5 21q4 22 27 22h138q22 0 27-22l4-21q4-43-20-45-14 0-20 21l-6 22H466l-6-22q-6-21-20-21Z" fill="#b87c66"/>
+  <rect x="457" y="648" width="128" height="33" rx="15" fill="#d6a08a"/>
+
+  <!-- Tall window plant -->
+  <ellipse cx="648" cy="748" rx="52" ry="12" fill="#aa846d" opacity=".2"/>
+  <path d="M650 702q-8-85 12-177m-14 133q-10-51-39-73m43 48q14-43 42-62m-43 36q-9-51-32-66" fill="none" stroke="#6f826b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M658 551q-27-39 9-63 20 27-9 63m-18 34q-47-2-46-53 37 4 46 53m12 29q5-42 52-53-1 39-52 53m-9 27q-53 3-59-44 38-6 59 44m8 24q7-38 44-38-4 31-44 38" fill="#8aa184"/>
+  <path d="M614 692h69l-10 48q-25 14-49 0Z" fill="#b29878"/>
+  <path d="M615 704h65m-63 10h61m-59 10h57m-53 10h49" stroke="#d0b696" stroke-width="2" fill="none"/>
+  <rect x="609" y="686" width="79" height="11" rx="5" fill="#c5a989"/>
+
+  <!-- Leafy plant and sofa corner -->
+  <ellipse cx="1013" cy="768" rx="66" ry="13" fill="#aa846d" opacity=".2"/>
+  <path d="M1011 713q-18-118 11-223m-17 202q-15-106-69-141m71 133q16-92 71-127m-70 132q-27-81-79-66m85 59q44-80 90-60" fill="none" stroke="#708770" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1015 575q-33-48 15-92 30 50-15 92m-21 36q-62-2-77-63 66-2 77 63m21 16q9-62 73-78-4 61-73 78m-14 43q-51-3-83-51 60-14 83 51m19-4q38-58 94-49-24 48-94 49" fill="#849c85"/>
+  <path d="M974 704h74l-11 52q-27 14-53 0Z" fill="#bca38c"/>
+  <rect x="969" y="699" width="84" height="12" rx="5" fill="#ccb6a0"/>
+  <path d="M1175 850v-18m216 18v-18" stroke="#9c8470" stroke-width="10" stroke-linecap="round"/>
+  <path d="M1159 690q0-42 42-42h239v177h-281Z" fill="#c7c5c3"/>
+  <path d="M1178 687q0-26 29-26h233v87h-262Z" fill="#d6d4d1"/>
+  <rect x="1193" y="681" width="81" height="70" rx="13" transform="rotate(-12 1233 716)" fill="#eee5d9"/>
+  <rect x="1270" y="674" width="85" height="77" rx="13" transform="rotate(9 1312 712)" fill="#adafa5"/>
+  <path d="M1198 744h242v57h-257v-42q0-15 15-15Z" fill="#e1dedb"/>
+  <path d="M1148 736q0-18 19-18h14q19 0 19 18v63h240v36h-292Z" fill="#c9c7c4"/>
+
+  <!-- Small pots on a low side table -->
+  <path d="m289 749-9 55m94-55 9 55" stroke="#ad9077" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="332" cy="747" rx="64" ry="11" fill="#bc9f83"/>
+  <use href="#room-small-plant" transform="translate(313 721)" style="color:#be8f76"/>
+  <use href="#room-small-plant" transform="translate(358 731) scale(.6)" style="color:#b5aa96"/>
+</svg>
+<nav class="bottombar" data-i18n-aria="mainNav"><div class="tab-list" id="bottomNav"></div></nav>
+<main class="main" id="main" tabindex="-1">
+  <header id="guidedHeader" class="screen-header guided-header" hidden>
+    <button id="guidedBack" class="theme-toggle" type="button" data-guided="back" data-i18n-aria="back"></button>
+    <button id="guidedRead" class="theme-toggle audio-toggle" type="button" data-read hidden></button>
+    <button id="guidedLanguage" class="theme-toggle language-toggle" type="button" data-open-language popovertarget="guidedLanguages" data-i18n-aria="language"></button>
+    <button id="guidedTheme" class="theme-toggle" type="button" data-theme-toggle></button>
+    <div id="guidedLanguages" class="card letter-languages" popover>
+      <div class="language-options" id="guidedLanguageOptions" data-i18n-aria="language"></div>
+    </div>
+  </header>
+  <section id="guide" class="guided-screen" aria-labelledby="guideMessage" hidden>
+    <div id="guideCharacter"></div>
+    <div class="screen-stack guided-story">
+      <h1 id="guideMessage" class="screen-title" aria-live="polite" aria-atomic="true">
+        <span id="guideConfused" data-i18n="guideConfused"></span>
+        <span id="guideHappy" data-i18n="guideHappy" hidden></span>
+      </h1>
+      <button id="guideContinue" class="btn big" type="button" data-guided="continue"></button>
+    </div>
+  </section>
+  <section id="important" class="guided-screen" aria-labelledby="importantTitle" hidden>
+    <div id="importantCharacter"></div>
+    <div class="screen-stack">
+      <h1 id="importantTitle" class="screen-title" data-i18n="guideTitle"></h1>
+      <div id="importantCards"></div>
+      <button class="btn big" type="button" data-screen="deeper" data-i18n="guideDetails"></button>
+    </div>
+  </section>
+  <section id="deeper" class="guided-screen" aria-labelledby="deeperTitle" hidden>
+    <div id="deeperCharacter"></div>
+    <div class="screen-stack guided-story">
+      <h1 id="deeperTitle" class="screen-title" data-i18n="guideDeeper"></h1>
+      <button class="btn big" type="button" data-screen="letter" data-i18n="guideStart"></button>
+    </div>
+  </section>
+  <section id="letter" hidden>
+    <header class="screen-header letter-top">
+      <h1 class="screen-title" data-i18n="releaseLetter"></h1>
+      <button class="theme-toggle audio-toggle" type="button" id="letterRead" data-read hidden></button>
+      <button class="theme-toggle language-toggle" type="button" data-open-language popovertarget="letterLanguages" data-i18n-aria="language"></button>
+      <button class="theme-toggle" id="letterTheme" type="button" data-theme-toggle></button>
+      <div id="letterLanguages" class="card letter-languages" popover>
+        <div class="language-options" id="letterLanguageOptions" data-i18n-aria="language"></div>
+      </div>
+    </header>
+    <div class="pager" id="letterPager"><div class="dots" id="dots" role="group" data-i18n-aria="letterSteps"></div>
+      <div class="stepname" id="stepname" tabindex="-1" aria-live="polite"></div>
+    </div>
+    <div id="letterHeading" class="letter-story"></div>
+    <div class="stage" id="stage"><div class="track" id="track"></div></div>
+    <div class="letter-navigation" id="letterNavigation">
+      <button class="btn" id="prev" type="button"></button>
+      <button class="btn" id="next" type="button"></button>
+    </div>
+  </section>
+  <section id="medications" data-tint="medicines" hidden></section>
+  <section id="appointments" data-tint="appointments" hidden></section>
+  <section id="more" hidden>
+    <h1 class="screen-title" data-i18n="more"></h1>
+    <div class="screen-stack more-stack">
+      <div class="more-actions">
+        <button class="btn secondary" type="button" data-screen="important" data-i18n="guideMore"></button>
+        <button class="btn secondary" id="btnUpload" type="button"></button>
+        <button class="btn secondary" id="btnSample" type="button" data-i18n="trySample"></button>
+        <button class="btn secondary" id="btnJson" type="button" data-i18n="loadJson"></button>
+      </div>
+      <div class="card settings">
+        <label for="textSize" data-i18n="textSize"></label>
+        <select id="textSize">
+          <option value="normal" data-i18n="normal"></option>
+          <option value="large" data-i18n="large"></option>
+          <option value="extra-large" data-i18n="extraLarge"></option>
+        </select>
+        <label for="themeMode" data-i18n="themeMode"></label>
+        <select id="themeMode" data-theme-select>
+          <option value="light" data-i18n="light"></option>
+          <option value="dark" data-i18n="dark"></option>
+        </select>
+      </div>
+      <section class="card language-settings" aria-labelledby="languageHeading" id="languageSettings">
+        <h2 id="languageHeading" tabindex="-1" data-i18n="language"></h2>
+        <div class="language-options" id="languageOptions"></div>
+      </section>
+      <div id="moreHelp"></div>
+      <details class="card about"><summary data-i18n="about"></summary>
+        <p data-i18n="aboutBody"></p>
+      </details>
+    </div>
+  </section>
+</main>
+<input id="fileInput" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,application/pdf,image/*" class="hidden"/>
+<dialog id="jsonDialog" data-i18n-aria="jsonLabel">
+  <header class="screen-header">
+    <h2 data-i18n="jsonTitle"></h2>
+    <button class="theme-toggle" id="jsonTheme" type="button" data-theme-toggle></button>
+  </header>
+  <p id="jsonInstructions"></p>
+  <textarea id="jsonText" spellcheck="false" data-i18n-aria="jsonLabel"></textarea>
+  <div class="err" id="jsonErr" role="alert"></div>
+  <div class="dialogbuttons">
+    <button class="btn ghost small" id="jsonDownload" type="button" data-i18n="downloadJson"></button>
+    <button class="btn secondary small" id="jsonClose" type="button" data-i18n="close"></button>
+    <button class="btn small" id="jsonApply" type="button" data-i18n="apply"></button>
+  </div>
+</dialog>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" data-i18n-aria="scanDialog">
+  <div class="gate-card"><div class="gate-bar"><svg class="brand-heart" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="heart-gradient" x2="1" y2="1"><stop stop-color="#ec4899"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><path d="M16 27 5.5 17c-7-7 2-15 8-9l2.5 2.5c6-4 5-9 1-8s-4 6-1 8L18.5 8c6-6 15 2 8 9Z" stroke="url(#heart-gradient)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>myoncare</span><button id="gateLanguage" class="theme-toggle language-toggle" type="button" data-open-language popovertarget="gateLanguages" data-i18n-aria="language"></button><div id="gateLanguages" class="card letter-languages" popover><div class="language-options" id="gateLanguageOptions" data-i18n-aria="language"></div></div><button class="theme-toggle" id="gateTheme" type="button" data-theme-toggle></button></div><div id="gateBody"></div><div id="pageStatus" class="sr-only" role="status" aria-atomic="true"></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="discharge-sample.js"></script>
+<script src="config.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const h = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS = [
+  ['letter', 'releaseLetter', 'page'],
+  ['medications', 'medications', 'tablet'],
+  ['appointments', 'appointments', 'appointments'],
+  ['more', 'more', 'more']
+];
+const FILLED_TABS = {
+  tablet: '<path d="M4 20a6 6 0 0 1 0-8l8-8a6 6 0 0 1 8 8l-8 8a6 6 0 0 1-8 0Zm5-10 5 5 1.5-1.5-5-5z" fill-rule="evenodd"/>',
+  appointments: '<path d="M3 5h4V2h2v3h6V2h2v3h4v16H3zM5 9v2h14V9zm2 5v2h4v-2z" fill-rule="evenodd"/>',
+  more: '<circle cx="5" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="12" r="2.6"/>'
+};
+const ICONS = {
+  globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+  home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  appointments: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h2"/>',
+  tablet: '<path d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7 0Zm4-11 7 7"/>',
+  liquid: '<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M9 7v2l-4 3v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7l-4-3V7M5 14h14"/>',
+  injection: '<path d="m17 3 4 4m-2-2-3 3m-4-4 8 8m-2-2-8 8H6v-4l8-8m-8 12-3 3m7-11 2 2"/>',
+  other: '<rect x="5" y="5" width="14" height="15" rx="3"/><path d="M9 5V3h6v2m-3 4v7m-3-3.5h6"/>',
+  cloudSun: '<path d="M4 13a4 4 0 1 1 7-4M8 2v2M2 8h2m0-4 1 1m8-1-1 1M8 20a3 3 0 1 1 .5-6 5 5 0 0 1 9.5 1 2.5 2.5 0 1 1 .5 5H8Z"/>',
+  sunrise: '<path d="M3 17h18M5 21h14M7 17a5 5 0 0 1 10 0M5 10l2 2m10 0 2-2M12 9V3m-3 3 3-3 3 3"/>',
+  sunset: '<path d="M3 17h18M5 21h14M7 17a5 5 0 0 1 10 0M5 10l2 2m10 0 2-2M12 3v6m-3-3 3 3 3-3"/>',
+  doctor: '<circle cx="10" cy="7" r="4"/><path d="M3 21v-2a5 5 0 0 1 5-5h4m6 0v7m-3.5-3.5h7"/>',
+  cake: '<path d="M4 21v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7H4Zm0-5c2 2 3 2 5 0 2 2 4 2 6 0 2 2 3 2 5 0M8 12V8m4 4V8m4 4V8M8 4v1m4-1v1m4-1v1"/>',
+  idCard: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M6 16a2.5 2.5 0 0 1 5 0m3-6h4m-4 4h4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  microbe: '<circle cx="12" cy="12" r="6"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.5 5.5l2.3 2.3m8.4 8.4 2.3 2.3m0-13-2.3 2.3m-8.4 8.4-2.3 2.3M10 10h.01m4 1h.01m-2 4h.01"/>',
+  warning: '<path d="M10.5 4.8a1.7 1.7 0 0 1 3 0l7.3 12.8a1.7 1.7 0 0 1-1.5 2.5H4.7a1.7 1.7 0 0 1-1.5-2.5zM12 9v4m0 3h.01"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  cross: '<path d="m6 6 12 12M18 6 6 18"/>',
+  question: '<path d="M9 8a3 3 0 1 1 5 2.2c-1.2 1-2 1.4-2 3.8m0 4h.01"/>',
+  info: '<path d="M12 11v6m0-10h.01"/>',
+  speaker: '<path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
+  pause: '<path d="M9 5v14m6-14v14"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  circle: '<circle cx="12" cy="12" r="7"/>',
+  page: '<path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h8"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  upload: '<path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/>',
+  left: '<path d="M20 12H4m6-6-6 6 6 6"/>',
+  right: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  heart: '<path d="m12 20-7.5-7.4a4.7 4.7 0 0 1 6.6-6.6l.9.9.9-.9a4.7 4.7 0 0 1 6.6 6.6z"/>',
+  camera: '<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/>',
+  user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+};
+function tabIcon(name, active) {
+  return active && FILLED_TABS[name] ? `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${FILLED_TABS[name]}</svg>` : icon(name);
+}
+
+function icon(name) {
+  return `<svg class="icon icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] ?? DRAWINGS[name]}</svg>`;
+}
+
+const DRAWINGS = {
+  hospital: '<path d="M2 21h20M4 21V8h5V3h6v5h5v13M10 21v-5h4v5M6 11h1m10 0h1M6 15h1m10 0h1M12 5v5m-2.5-2.5h5"/>',
+  symptom: '<circle cx="10" cy="7" r="3.5"/><path d="M3 21v-2c0-4 3-6 7-6h2m2 4h2l1.5-3 2 5 1.5-2H23"/>',
+  history: '<path d="M3 11a9 9 0 1 1 2 7m-2-11v4h4m5-4v5l4 2"/>',
+  clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m8 11 1 1 2-2m2 1h3m-8 5h8"/>',
+  tube: '<path d="M4 3h10m-8 0v13a3 3 0 0 0 6 0V3M6 11h6m-3 3h3m7-5c-1 2-3 4-3 6a3 3 0 0 0 6 0c0-2-2-4-3-6Z"/>',
+  xray: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 6v12M12 8C9 5 6 6 6 8m6 3C9 8 6 9 6 11m6 3c-3-3-6-2-6 0m6-6c3-3 6-2 6 0m-6 3c3-3 6-2 6 0m-6 3c3-3 6-2 6 0"/>',
+  monitor: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 11h5l2-4 3 8 2-4h8m-10 7v3m-5 0h10"/>',
+  microscope: '<path d="m11 3 5 3-5 8-5-3zM14 4l1-2 2 1-1 2M8 12l-1 2m7-5a6 6 0 0 1 1 12m-11 0h16M4 16h8"/>',
+  gauge: '<path d="M3 17a9 9 0 1 1 18 0H3Zm9-4 4-5M5 13l2 1m5-6V6m5 8 2-1"/><circle cx="12" cy="14" r="1"/>',
+  specimen: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 10h2m-2 4h2m10-4h2m-2 4h2"/>',
+  path: '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><path d="M8 5h5a4 4 0 0 1 4 4v1m-1 2h-5a5 5 0 0 0-5 5"/>',
+  walk: '<circle cx="14" cy="4" r="2"/><path d="m6 11 4-3 4 1 3 4h3m-7-4-2 6 4 2 2 5m-6-7-3 4-4 2"/>',
+  lungs: '<path d="M11 4v7l-3 4m5-11v7l3 4M9 9C7 4 2 12 2 17c0 4 7 4 8 0l1-6m4-2c2-5 7 3 7 8 0 4-7 4-8 0l-1-6"/>',
+  bandage: '<g transform="rotate(-40 12 12)"><rect x="2" y="8" width="20" height="8" rx="4"/><path d="M8 8v8m8-8v8m-6-5h.01m4 0h.01m-4 2h.01m4 0h.01"/></g>',
+  meal: '<circle cx="15" cy="13" r="7"/><circle cx="15" cy="13" r="4"/><path d="M2 4h5l-1 8H3zm2.5 8v7M2 19h5"/>',
+  scale: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 11a5 5 0 1 1 10 0H7Zm5 0 2-3M7 16h10"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2ZM12 3v2m0 14v2m-9-9h2m14 0h2"/>',
+  brain: '<path d="M12 5C9 1 5 4 5 7c-3 1-4 5-2 7-1 4 3 6 5 5 1 3 4 2 4-1V5c3-4 7-1 7 2 3 1 4 5 2 7 1 4-3 6-5 5-1 3-4 2-4-1M5 7c2 0 3 1 3 3m11-3c-2 0-3 1-3 3M3 14c2-1 4 0 4 2m14-2c-2-1-4 0-4 2"/>',
+  empty: '<path d="m3 13 3-6h12l3 6v7H3v-7h5l2 3h4l2-3h5M12 2v2m-5-1 1 1m9-1-1 1"/>'
+};
+
+function art(glyph, className) {
+  const picture = DRAWINGS[glyph] ?? ICONS[glyph];
+  const isSection = className === 'section-art';
+  const viewBox = !isSection ? '0 0 24 24' : glyph === 'stay' ? '26 4 268 148' : '75 8 170 140';
+  const drawing = !isSection ? picture : glyph === 'stay'
+    ? `<path class="art-trail" d="M126 84h68"/><circle cx="126" cy="84" r="3"/><circle cx="194" cy="84" r="3"/>
+       <g transform="translate(37 43) scale(3.1)">${DRAWINGS.hospital}</g>
+       <g transform="translate(207 43) scale(3.1)">${ICONS.home}</g>`
+    : `<ellipse class="art-halo" cx="160" cy="78" rx="61" ry="58"/>
+       <path class="art-spark" d="M85 60h16m-8-8v16m129 23h14m-7-7v14"/>
+       <g transform="translate(113 30) scale(3.9)">${picture}</g>`;
+  return `<svg class="${className}" data-drawing="${glyph}" viewBox="${viewBox}" fill="none" stroke="currentColor"
+    stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawing}</svg>`;
+}
+
+function sectionHeading(title, glyph, tag = 'h2') {
+  return `<header class="letter-heading">${art(glyph, 'section-art')}<${tag}>${title}</${tag}></header>`;
+}
+
+const PERIODS = [
+  {id:'morning', label:'morning', icon:'sunrise'},
+  {id:'noon', label:'noon', icon:'sun'},
+  {id:'evening', label:'evening', icon:'sunset'},
+  {id:'night', label:'night', icon:'moon'}
+];
+let paramFilter = 'all';
+let screen = 'letter', env = null, page = 0, filter = 'all', toastTimer;
+
+/* ---------- data helpers (everything nullable) ---------- */
+const D = () => (env && env.data) || {};
+function g(path, root) {
+  let cur = root === undefined ? D() : root;
+  for (const k of path.split('.')) { if (cur == null) return null; cur = cur[k]; }
+  return cur === undefined ? null : cur;
+}
+const arr = v => Array.isArray(v) ? v : [];
+const val = v => hasLetterValue(v) ? h(v) : '';
+function isoDate(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const date = new Date(s + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === s ? date : null;
+}
+const fmtDate = s => {
+  const date = isoDate(s);
+  return date ? new Intl.DateTimeFormat(locale(), {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(date) : null;
+};
+const dateVal = s => val(fmtDate(s) ?? s);
+const DATE_FIELDS = new Set(['/patient/date_of_birth', '/hospital_stay/admission_date', '/hospital_stay/discharge_date', '/letter/date', '/benefits_and_work/documented_until']);
+const confidence = e => Number.isFinite(e.confidence) ? t('confidence', {percent: Math.round(e.confidence * 100)}) : '';
+function ev(ptr) {
+  const entries = arr(env?.evidence?.[ptr]);
+  if (!entries.length) return '';
+  const detail = entries.map(e => [e.page != null ? t('sourcePage', {page:e.page}) : '', `“${e.source_text ?? ''}”`, confidence(e)].filter(Boolean).join(' ')).join('\n');
+  return `<span class="src" title="${h(t('letterSource') + '\n' + detail)}" aria-label="${h(detail)}">${icon('info')}</span>`;
+}
+function los() {
+  const a = isoDate(g('hospital_stay.admission_date')), b = isoDate(g('hospital_stay.discharge_date'));
+  return a && b && b >= a ? (b - a) / 864e5 : null;
+}
+const MEDICINE_STATUS = {
+  started: ['medicineStarted', 'plus'],
+  continued: ['medicineContinued', 'check'],
+  dose_changed: ['medicineDoseChanged', 'history'],
+  stopped: ['medicineStopped', 'stop'],
+  paused: ['medicinePaused', 'pause'],
+  unclear: ['medicineUnclear', 'question']
+};
+const knownMedicineStatus = m => Object.hasOwn(MEDICINE_STATUS, m?.status);
+const medicineClass = m => m.status === 'stopped' ? ' medicine-stopped' : '';
+function medicineDetails(m, path) {
+  const evidence = key => path ? ev(path + '/' + key) : '';
+  const fields = [
+    ['activeIngredient', 'active_ingredient'], ['strength', 'strength'], ['dose', 'dose'],
+    ['route', 'route'], ['frequency', 'frequency'], ['duration', 'duration'], ['instructions', 'instructions']
+  ];
+  const schedule = slots(m);
+  const name = hasLetterValue(m?.name) ? val(m.name) + evidence('name') : '';
+  const status = knownMedicineStatus(m) ? MEDICINE_STATUS[m.status] : null;
+  const chip = status ? `<span class="medicine-status ${m.status}" role="img" aria-label="${h(t(status[0]))}">${icon(status[1])}${t(status[0])}</span>${evidence('status')}` : '';
+  return `${name || chip ? `<h3 class="medicine-name">${name && chip ? `<span>${name}</span>` : name}${chip}</h3>` : ''}
+    ${schedule.length ? `<div class="schedule-chips" aria-label="${t('dosageSchedule')}" role="group">
+      ${schedule.map(slot => `<span class="schedule-chip">${icon(slot.icon)}
+        ${t(slot.label)} · ${new Intl.NumberFormat(locale(), {maximumSignificantDigits:21}).format(slot.amount)}${evidence('dosage_schedule/' + slot.id)}</span>`).join('')}
+      ${evidence('dosage_schedule')}
+    </div>` : ''}
+    ${kv(fields.map(([label, key]) => row(label, m?.[key], val(m?.[key]) + evidence(key))).join(''))}${path ? ev(path) : ''}`;
+
+}
+function slots(m) {
+  const s = m?.dosage_schedule || {};
+  return PERIODS.filter(p => Number.isFinite(s[p.id]) && s[p.id] > 0).map(p => ({...p, amount:s[p.id]}));
+}
+function hasMedicine(m) {
+  return knownMedicineStatus(m) || hasLetterValue([m?.name, m?.active_ingredient, m?.strength, m?.dose, m?.route, m?.frequency, m?.duration, m?.instructions]) || slots(m).length > 0;
+}
+const meds = () => arr(g('discharge_medication')).flatMap((m, i) =>
+  hasMedicine(m) ? [{...m, _id: i, _slots: slots(m)}] : []);
+/* ---------- slides ---------- */
+function careTelephone() {
+  const raw = g('healthcare_provider.telephone');
+  const clean = typeof raw === 'string' ? raw.replace(/[^\d+]/g, '') : '';
+  return /^\+?\d+$/.test(clean) ? clean : '';
+}
+
+function helpCard() {
+  const phone = careTelephone();
+  return `<aside class="card help-card"><h2>${t('needHelp')}</h2>
+    ${phone ? `<p>${h(g('healthcare_provider.telephone'))}</p><a class="btn block" href="tel:${phone}">${t('call')}</a>` : ''}
+    <p>${t('emergency')}</p></aside>`;
+}
+
+function careContact() {
+  const path = '/healthcare_provider/';
+  const phone = careTelephone();
+  const rows = [['doctor', 'responsible_doctor'], ['department', 'department'], ['phone', 'telephone'],
+    ['address', 'address'], ['chiefDoctor', 'chief_doctor'], ['otherContacts', 'other_contacts']].map(([label, key]) => {
+    const value = atPointer(path + key);
+    const content = key === 'other_contacts' ? letterList(value, path + key)
+      : key === 'telephone' && phone ? `<a href="tel:${phone}">${val(value)}</a>`
+      : val(value);
+    return row(label, value, content + ev(path + key));
+  }).join('');
+  return rows ? `<div class="card"><h3>${t('careContact')}</h3>${kv(rows)}
+    ${phone ? `<a class="btn block" href="tel:${phone}">${t('call')}</a>` : ''}</div>` : '';
+}
+function slideHospitalDates() {
+  const n = los();
+  const admission = g('hospital_stay.admission_date');
+  const discharge = g('hospital_stay.discharge_date');
+  return section('timeInHospital', 'stay', 'stay', [
+      hasLetterValue([admission, discharge]) ? `<div class="letter-card stay-dates">
+        ${hasLetterValue(admission) ? `<div><strong>${t('arrived')}</strong>${letterItem(fmtDate(admission) ?? admission, '/hospital_stay/admission_date')}</div>` : ''}
+        ${hasLetterValue(discharge) ? `<div><strong>${t('leftHospital')}</strong>${letterItem(fmtDate(discharge) ?? discharge, '/hospital_stay/discharge_date')}</div>` : ''}
+      </div>${n == null ? '' : `<p class="stay-length">${plural('day', n)}</p>`}` : '',
+      letterField(t('hospital'), '/hospital_stay/hospital'),
+      letterField(t('department'), '/hospital_stay/department'),
+      letterField(t('ward'), '/hospital_stay/ward'),
+      measurementsCard()
+    ]);
+}
+
+function measurementsCard() {
+  const fields = [
+    ['blood_pressure', 'bloodPressure'], ['heart_rate', 'pulseRate'],
+    ['respiratory_rate', 'breathingRate'], ['temperature', 'temperature'],
+    ['oxygen_saturation', 'bloodOxygen'], ['oxygen_support', 'oxygenSupport'],
+    ['weight', 'weight'], ['height', 'height']
+  ];
+  const phases = [
+    ['/vital_signs_at_admission', 'measurementArrived'],
+    ['/vital_signs_at_discharge', 'measurementLeft']
+  ];
+  const rows = fields.map(([field, label]) => {
+    const values = phases.map(([sectionPath, phase]) => {
+      const path = sectionPath + '/' + field;
+      const value = atPointer(path);
+      return hasLetterValue(value) ? `<span class="measurement-phase" aria-hidden="true">${t(phase)}: </span>${letterItem(value, path)}` : '';
+    });
+    if (!values.some(Boolean)) return '';
+    return `<tr role="row"><th scope="row" role="rowheader">${t(label)}</th>
+      ${values.map(value => `<td role="cell">${value}</td>`).join('')}</tr>`;
+  }).join('');
+  return rows ? letterCard(t('yourMeasurements'), `
+    <table class="measurements-table" role="table" aria-label="${h(t('yourMeasurements'))}">
+      <thead role="rowgroup"><tr role="row"><th scope="col">${t('measurement')}</th>
+        <th scope="col">${t('whenArrived')}</th><th scope="col">${t('whenLeft')}</th></tr></thead>
+      <tbody role="rowgroup">${rows}</tbody>
+    </table>`, 'monitor', 'measurements-card') : '';
+}
+
+function slidePatientDetails() {
+  const birthday = g('patient.date_of_birth');
+  const address = g('patient.address');
+  const insurer = g('patient.insurance.insurer');
+  const number = g('patient.insurance.insurance_number');
+  const fact = (glyph, content) => `<div class="fact"><div class="ic" aria-hidden="true">${icon(glyph)}</div><div>${content}</div></div>`;
+  const detail = (title, value, path) => `<div class="lb">${t(title)}</div><div class="vl">${val(value)}${ev(path)}</div>`;
+  return section('patientDetails', 'user', 'stay', [
+    letterField(t('name'), '/patient/name', {style:'patient-name'}),
+    hasLetterValue(birthday) ? fact('cake', detail('birthDate', fmtDate(birthday) ?? birthday, '/patient/date_of_birth')) : '',
+    hasLetterValue(address) ? fact('home', detail('address', address, '/patient/address')) : '',
+    hasLetterValue([insurer, number]) ? fact('idCard', [
+      hasLetterValue(insurer) ? detail('insurer', insurer, '/patient/insurance/insurer') : '',
+      hasLetterValue(number) ? detail('insuranceNumber', number, '/patient/insurance/insurance_number') : ''
+    ].join('')) : '',
+    careContact()
+  ]);
+}
+
+function letterItem(value, path) {
+  return hasLetterValue(value) ? `<span class="letter-value">${h(value)}</span>${ev(path)}` : '';
+}
+function letterList(items, path, style = '') {
+  const tag = style === 'timeline' ? 'ol' : 'ul';
+  return hasLetterValue(arr(items))
+    ? `<${tag} class="letter-list ${style}">${items.map((item, i) => hasLetterValue(item) ? `<li>${letterItem(item, path + '/' + i)}</li>` : '').join('')}</${tag}>${ev(path)}`
+    : '';
+}
+function letterCard(title, content, glyph, style = '') {
+  return `<div class="letter-card ${style}">${glyph ? art(glyph, 'card-art') : ''}<h3>${title}</h3>${content}</div>`;
+}
+function hasLetterValue(value) {
+  if (Array.isArray(value)) return value.some(hasLetterValue);
+  if (value && typeof value === 'object') return Object.values(value).some(hasLetterValue);
+  return value != null && (typeof value !== 'string' || value.trim() !== '');
+}
+
+function section(title, glyph, tint, cards, classes = '') {
+  const content = cards.join('');
+  return content ? `<section class="letter-section letter-grid ${classes}" data-tint="${tint}">${sectionHeading(t(title), glyph)}${content}</section>` : '';
+}
+const row = (label, value, content = val(value)) => hasLetterValue(value) ? `<dt>${t(label)}</dt><dd>${content}</dd>` : '';
+const kv = rows => rows ? `<dl class="kv">${rows}</dl>` : '';
+
+function letterField(title, path, options = {}) {
+  const value = atPointer(path);
+  if (!hasLetterValue(options.list ? arr(value) : value)) return '';
+  const content = options.list
+    ? letterList(value, path, options.list === true ? '' : options.list)
+    : letterItem(value, path);
+  return letterCard(title, content, options.icon, options.style);
+}
+const ALLERGY_LABELS = {documented:'allergiesListed', explicitly_none:'allergiesNone', unclear:'allergiesUnclear'};
+const VERSION_LABELS = {provisional:'provisional', final:'finalVersion', unclear:'unclearVersion'};
+const DIAGNOSIS_LABELS = {confirmed:'confirmed', suspected:'suspected', historical:'historical', unclear:'unclear'};
+
+function hasAllergyStatus(path, status) {
+  if (!hasLetterValue(status) || status === 'not_stated') return false;
+  // The mock extractor supplies "unclear" as a default without reading the document.
+  return status !== 'unclear' || env?.extractor_provider !== 'mock' ||
+    hasLetterValue(atPointer(path + '/items')) || arr(env.evidence?.[path + '/status']).length > 0;
+}
+
+function letterAllergies(path) {
+  const allergy = atPointer(path);
+  const status = allergy?.status;
+  const showStatus = hasAllergyStatus(path, status);
+  if (status === 'not_stated' || (!showStatus && !hasLetterValue(allergy?.items))) return '';
+  const description = !showStatus
+    ? ''
+    : `<strong>${Object.hasOwn(ALLERGY_LABELS, status) ? t(ALLERGY_LABELS[status]) : h(status)}</strong>`;
+  return letterCard(t('allergies'),
+    `${description}${description ? ev(path + '/status') : ''}
+     ${arr(allergy?.items).length || status === 'documented' ? letterList(allergy?.items, path + '/items') : ''}
+     ${ev(path)}`, 'warning', 'letter-warning');
+}
+function admissionStory() {
+  const path = '/letter/status';
+  const status = g('letter.status');
+  return section('whyHospital', 'symptom', 'admission', [
+      hasLetterValue(g('reason_for_admission')) ? letterCard(t('reasonHospital'), `
+        ${hasLetterValue(g('reason_for_admission.reason')) ? letterItem(g('reason_for_admission.reason'), '/reason_for_admission/reason') : ''}
+        ${hasLetterValue(g('reason_for_admission.presumptive_diagnosis')) ? `<h4>${t('firstSuspicion')}</h4>
+          ${letterItem(g('reason_for_admission.presumptive_diagnosis'), '/reason_for_admission/presumptive_diagnosis')}` : ''}`, null, 'letter-main') : '',
+      letterTiles(t('symptoms'), '/anamnesis/symptoms', 'symptom'),
+      letterField(t('onset'), '/anamnesis/symptom_onset'),
+      letterField(t('beforeHospital'), '/anamnesis/timeline', {list:'timeline'}),
+      letterField(t('whyStay'), '/anamnesis/reason_for_hospital_stay'),
+      hasLetterValue([g('letter.date'), status]) ? letterCard(t('aboutLetter'), `<dl class="kv">
+        ${hasLetterValue(g('letter.date')) ? `<dt>${t('date')}</dt><dd>${dateVal(g('letter.date'))}${ev('/letter/date')}</dd>` : ''}
+        ${hasLetterValue(status) ? `<dt>${t('version')}</dt><dd>${Object.hasOwn(VERSION_LABELS, status) ? t(VERSION_LABELS[status]) : val(status)}${ev(path)}</dd>` : ''}
+      </dl>`, 'page') : ''
+    ]);
+}
+function dxGroup(key) {
+  const items = arr(g('diagnoses.' + key));
+  return items.map((d, i) => {
+    const path = `/diagnoses/${key}/${i}`;
+    const status = [d?.classification, d?.certainty, d?.status].find(hasLetterValue);
+    if (!hasLetterValue([d?.text, d?.icd10, status])) return '';
+    const statusKey = typeof status === 'string' ? status.toLowerCase() : '';
+    const known = Object.hasOwn(DIAGNOSIS_LABELS, statusKey);
+    const glyph = {confirmed:'check', suspected:'question', historical:'history', unclear:'question'};
+    return `<article class="letter-card ${key === 'main' ? 'letter-main' : ''}">
+      ${hasLetterValue(d?.text) ? `<div class="diagnosis-text">${letterItem(d.text, path + '/text')}</div>` : ''}
+      ${hasLetterValue([status, d?.icd10]) ? `<div class="letter-dx-meta">
+        ${known ? `<span class="chip ${statusKey}">${icon(glyph[statusKey])} ${t(DIAGNOSIS_LABELS[statusKey])}</span>` : val(status)}
+        ${['classification', 'certainty', 'status'].filter(key => hasLetterValue(d?.[key])).map(key => ev(path + '/' + key)).join('')}
+        ${hasLetterValue(d?.icd10) ? `<span class="letter-code">${h(t('icdCode', {code:d.icd10}))}${ev(path + '/icd10')}</span>` : ''}
+      </div>` : ''}
+      ${ev(path)}
+    </article>`;
+  }).join('');
+}
+function slideDiagnoses() {
+  const infections = g('diagnoses.infections');
+  const resistant = g('diagnoses.multidrug_resistant_organisms');
+  const main = dxGroup('main');
+  const other = dxGroup('secondary') + dxGroup('other');
+  return section('doctorFindings', 'clipboard', 'diagnoses', [
+        main ?  `<div class="letter-section"><h2>${t('mainReasonStay')}</h2>${main}</div>` : '',
+        other ? `<div class="letter-section"><h2>${t('otherConditions')}</h2>${other}</div>` : '',
+        hasLetterValue([infections, resistant]) ? letterCard(t('infectionsResistance'), `
+          ${hasLetterValue(infections) ? `<h4>${t('infections')}</h4>${letterList(infections, '/diagnoses/infections')}` : ''}
+          ${hasLetterValue(resistant) ? `<h4>${t('resistance')}</h4>${letterList(resistant, '/diagnoses/multidrug_resistant_organisms')}` : ''}
+        `, 'warning', 'letter-warning') : ''
+      ]);
+}
+
+function slideHistory() {
+  return section('medicalHistory', 'history', 'history', [
+        letterAllergies('/anamnesis/allergies'),
+        letterTiles(t('existingConditions'), '/anamnesis/pre_existing_conditions', 'user'),
+        letterTiles(t('previousOperations'), '/anamnesis/previous_operations', 'bandage'),
+        letterField(t('previousTests'), '/anamnesis/previous_investigations', {list:true}),
+        medicineTiles(t('previousMeds'), '/anamnesis/medication_before_admission', 'tablet')
+      ]);
+}
+function atPointer(path) {
+  return g(path.slice(1).replaceAll('/', '.'));
+}
+
+function letterTiles(title, path, glyph) {
+  const items = arr(atPointer(path));
+  if (!hasLetterValue(items)) return '';
+  return `<div class="letter-section"><h3>${title}</h3>
+    ${items.map((item, i) => hasLetterValue(item) ?
+      `<article class="letter-card">${art(glyph, 'card-art')}${letterItem(item, path + '/' + i)}</article>` : '').join('')}
+    ${ev(path)}</div>`;
+}
+
+function medicineTiles(title, path, glyph) {
+  const items = arr(atPointer(path));
+  if (!items.some(hasMedicine)) return '';
+  return `<div class="letter-section medicine-tiles"><h3>${title}</h3>
+    ${items.map((item, i) => hasMedicine(item) ?
+      `<article class="letter-card${medicineClass(item)}">${art(glyph, 'card-art')}${medicineDetails(item, path + '/' + i)}</article>` : '').join('')}
+    ${ev(path)}</div>`;
+}
+
+function followUp() {
+  const sections = [
+    [t('appointments'), 'appointments'], [t('doctorsToSee'), 'doctors'], [t('labMonitoring'), 'laboratory_monitoring'],
+    [t('moreTests'), 'further_investigations'], [t('pendingResults'), 'pending_test_results'], [t('additionalTherapy'), 'additional_therapy']
+  ];
+  return section('whatNext', 'appointments', 'appointments', [
+      ...sections.map(([label, key]) => letterTiles(label, '/follow_up/' + key, 'appointments')),
+      medicineTiles(t('medChanges'), '/follow_up/medication_changes', 'appointments')
+    ], 'follow-up');
+}
+function slideTests() {
+  const tests = [
+    [t('bloodTests'), 'laboratory', 'tube'], [t('scans'), 'imaging', 'xray'],
+    [t('heartTests'), 'cardiology', 'monitor'], [t('germTests'), 'microbiology', 'microscope'],
+    [t('functionTests'), 'functional', 'gauge'], [t('tissueTests'), 'pathology', 'specimen'],
+    [t('otherTests'), 'other', 'clipboard']
+  ];
+  return section('testsDuringStay', 'tube', 'tests', tests.map(([title, key, glyph]) =>
+    letterField(title, '/diagnostics_during_stay/' + key, {list:'letter-results', icon:glyph})));
+}
+
+function slideTreatment() {
+  const treatment = [
+    [t('otherTreatments'), '/treatment_during_stay/other_treatments'],
+    [t('operations'), '/treatment_during_stay/operations'],
+    [t('woundCare'), '/treatment_during_stay/wound_care'],
+    [t('nutritionHelp'), '/treatment_during_stay/nutritional_therapy'],
+    [t('healthChanged'), '/hospital_course/patient_status_changes'],
+    [t('problemsInHospital'), '/hospital_course/complications']
+  ];
+  const changePath = '/hospital_course/treatment_changes';
+  const changes = arr(g('hospital_course.treatment_changes'));
+  const cards = [
+    medicineTiles(t('givenMeds'), '/treatment_during_stay/medications', 'tablet'),
+    ...treatment.map(([title, path]) => letterTiles(title, path, 'clipboard')),
+    hasLetterValue(changes) ? letterCard(t('treatmentChanges'), `<ul class="letter-list letter-results">
+      ${changes.map((change, i) => hasLetterValue(change) ? `<li>${letterItem(change?.change, changePath + '/' + i + '/change')}
+        ${hasLetterValue(change?.reason) ? `<div><strong>${t('whyChanged')}</strong><br>${letterItem(change.reason, changePath + '/' + i + '/reason')}</div>` : ''}</li>` : '').join('')}
+    </ul>${ev(changePath)}`) : ''
+  ];
+  return section('whatHappened', 'path', 'treatment', cards);
+}
+
+function slideLeaving() {
+  const dischargeFields = [
+    [t('generalCondition'), 'general_condition', 'user'], [t('breathing'), 'respiratory_condition', 'lungs'],
+    [t('mobility'), 'mobility', 'walk'], [t('wounds'), 'wounds', 'bandage'],
+    [t('eating'), 'nutrition_and_fluid_status', 'meal'], [t('physicalCondition'), 'physical_condition', 'scale'],
+    [t('orientation'), 'orientation', 'compass'], [t('neurology'), 'neurological_condition', 'brain']
+  ];
+  const cards = dischargeFields.map(([title, key, glyph]) => letterField(title, '/health_status_at_discharge/' + key, {icon:glyph}));
+  const symptoms = letterField(t('stillSymptoms'), '/health_status_at_discharge/persisting_symptoms', {list:true});
+  const laboratory = letterField(t('labLeaving'), '/health_status_at_discharge/laboratory_findings', {list:'letter-results'});
+  return section('conditionLeaving', 'walk', 'leaving', [...cards, symptoms, laboratory]);
+}
+
+function slideOther() {
+  return section('otherLetter', 'page', 'history', [
+        letterAllergies('/other/allergies'),
+        letterField(t('careLevel'), '/other/care_level'),
+        letterField(t('socialSituation'), '/other/social_situation'),
+        letterField(t('implants'), '/other/implants', {list:true})
+      ]);
+}
+function medCard(m) {
+  const path = '/discharge_medication/' + m._id;
+  return `<article class="med${medicineClass(m)}">${medicineDetails(m, path)}</article>`;
+}
+
+function slideMedication() {
+  const all = meds();
+  if (!all.length) return '';
+  const matchesDay = (m, period) => m.status !== 'stopped' && m._slots.some(s => s.id === period);
+  const periods = PERIODS.filter(p => all.some(m => matchesDay(m, p.id)));
+  const vis = all.filter(m => filter === 'all' || (filter === 'asneeded' ? !m._slots.length : matchesDay(m, filter)));
+  return `<div class="panel">
+    <h2>${t('medsLetter')} <span class="count">${all.length}</span></h2>
+    ${periods.length ? `<div class="filters" role="group" aria-label="${t('filterMeds')}"><button class="filter ${filter === 'all' ? 'on' : ''}" data-filter="all">${t('all')}</button>${periods.map(p => `<button class="filter ${filter === p.id ? 'on' : ''}" data-filter="${p.id}">${icon(p.icon)} ${t(p.label)}</button>`).join('')}${all.some(m => !m._slots.length) ? `<button class="filter ${filter === 'asneeded' ? 'on' : ''}" data-filter="asneeded">${t('noTime')}</button>` : ''}</div>` : ''}
+    ${vis.length ? `<div class="meds">${vis.map(medCard).join('')}</div>` : ''}
+  </div>`;
+}
+function slideSick() {
+  const b = g('benefits_and_work') || {};
+  const state = typeof b.unable_to_work === 'boolean'
+    ? [b.unable_to_work ? 'unable' : 'able', b.unable_to_work ? 'warn' : 'confirmed'] : null;
+  const path = '/benefits_and_work/';
+  const rows = row('until', b.documented_until, dateVal(b.documented_until) + ev(path + 'documented_until'))
+    + row('details', b.certificate_details, letterItem(b.certificate_details, path + 'certificate_details'))
+    + row('benefits', b.benefits_provided, letterList(b.benefits_provided, path + 'benefits_provided'));
+  if (!state && !rows) return '';
+  return section('sickNote', 'page', '', [
+    `<div class="letter-card">${state ? `<p><span class="chip ${state[1]}">${t(state[0])}</span></p>` : ''}${kv(rows)}</div>`,
+    `<div class="letter-card"><p>${t('sickNoteBody')}</p>
+      <button class="btn big" id="pdfBtn" type="button">${icon('download')} ${t('downloadPdf')}</button>
+      <p class="muted">${t('pdfSafety')}</p></div>`
+  ]);
+}
+
+
+/* ---------- extracted parameters table ---------- */
+const pointerKey = key => key.replace(/~/g, '~0').replace(/\//g, '~1');
+const readPointerKey = key => key.replace(/~1/g, '/').replace(/~0/g, '~');
+function flatten(v, path, out) {
+  if (v && typeof v === 'object') {
+    const entries = Object.entries(v);
+    for (const [key, value] of entries) flatten(value, `${path}/${pointerKey(key)}`, out);
+  } else out.set(path, v);
+}
+function paramRows() {
+  if (!env?.data) return [];
+  const out = new Map(), evidence = env.evidence || {};
+  const issues = new Map();
+  for (const issue of arr(env.validation_issues)) {
+    if (!issues.has(issue.path)) issues.set(issue.path, []);
+    issues.get(issue.path).push(issue);
+  }
+  for (const [key, value] of Object.entries(env.data)) flatten(value, '/' + pointerKey(key), out);
+  for (const path of [...issues.keys(), ...Object.keys(evidence)]) {
+    if (typeof path !== 'string' || (path !== '' && !path.startsWith('/')) || out.has(path)) continue;
+    const value = path === '' ? env.data : path.slice(1).split('/').reduce((parent, key) => {
+      const k = readPointerKey(key);
+      return parent != null && Object.hasOwn(parent, k) ? parent[k] : null;
+    }, env.data);
+    out.set(path, value);
+  }
+  return Array.from(out).filter(([path, value]) => hasLetterValue(value) &&
+    (!path.endsWith('/allergies/status') || hasAllergyStatus(path.slice(0, -7), value))).map(([path, value]) => {
+    const [section = '', ...parts] = path ? path.slice(1).split('/').map(readPointerKey) : [];
+    const name = parts.join(' › ') || section;
+    const sectionLabel = section ? parameterLabel(section) : t('document');
+    const nameLabel = parts.length ? parts.map(parameterLabel).join(' › ') : sectionLabel;
+    const rowIssues = issues.get(path) || [];
+    const sources = arr(evidence[path]);
+    const status = rowIssues.length ? ['review', t('needsReview')] : sources.some(e => Number.isFinite(e.confidence) && e.confidence < 0.9) ? ['review', t('lowConfidence')] : ['ok', t('present')];
+    return {path, section, name, sectionLabel, nameLabel, value, status, issues:rowIssues, sources};
+  });
+}
+function parameterValue({path, value}) {
+  if (value && typeof value === 'object') return t('individualFields');
+  if (DATE_FIELDS.has(path)) return dateVal(value);
+  if (path === '/benefits_and_work/unable_to_work' && typeof value === 'boolean') return t(value ? 'yes' : 'no');
+  const labels = path === '/letter/status' ? VERSION_LABELS
+    : path.endsWith('/allergies/status') ? ALLERGY_LABELS
+    : /^\/diagnoses\/(main|secondary|other)\/\d+\/(classification|certainty|status)$/.test(path) ? DIAGNOSIS_LABELS
+    : null;
+  const key = typeof value === 'string' ? value.toLowerCase() : value;
+  return labels && Object.hasOwn(labels, key) ? t(labels[key]) : val(value);
+}
+
+/* ---------- patient app ---------- */
+const LETTER_SECTIONS = [
+  ['timeInHospital', 'stay', () => [slideHospitalDates(), slidePatientDetails()].join('')],
+  ['whyHospital', 'symptom', admissionStory],
+  ['doctorFindings', 'clipboard', slideDiagnoses],
+  ['medicalHistory', 'history', () => [slideHistory(), slideOther()].join('')],
+  ['testsDuringStay', 'tube', slideTests],
+  ['whatHappened', 'path', slideTreatment],
+  ['conditionLeaving', 'walk', slideLeaving],
+  ['sickNote', 'page', slideSick]
+];
+let PAGES = [];
+
+const canRead = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+let reading = null;
+function speechLabel() { return t(reading ? 'stopReading' : 'readAloud'); }
+function updateSpeechButton(button) {
+  if (!button) return;
+  button.innerHTML = icon(reading ? 'stop' : 'speaker');
+  button.title = speechLabel();
+  button.setAttribute('aria-label', speechLabel());
+  button.setAttribute('aria-pressed', String(Boolean(reading)));
+}
+function stopReading() {
+  if (reading) {
+    reading = null;
+    window.speechSynthesis.cancel();
+  }
+  updateSpeechButton($('letterRead'));
+  updateSpeechButton($('guidedRead'));
+  updateSpeechButton($(screen)?.querySelector?.('[data-read]'));
+}
+
+function toggleReading(button) {
+  if (!canRead) return;
+  if (reading) { stopReading(); return; }
+  const source = screen === 'letter' ? $('track').querySelector('.slide') : $(screen).querySelector('.screen-stack');
+  if (!source) return;
+  const copy = source.cloneNode(true);
+  copy.querySelectorAll('button, svg, .src, [aria-hidden="true"]:not(.measurement-phase)').forEach(node => node.remove());
+  copy.setAttribute('aria-hidden', 'true');
+  copy.inert = true;
+  copy.classList.add('speech-copy');
+  document.body.append(copy);
+  const title = screen === 'letter' ? $('letterHeading').textContent.trim() : GUIDED_SCREENS.includes(screen) ? '' : t(screen);
+  const words = [title, copy.innerText.trim()].filter(Boolean).join('. ').replace(/\n+/g, '. ');
+  copy.remove();
+  const lines = words.match(/.{1,200}(?:\s|$)|\S+/g) || [];
+  let nextLine = 0;
+  function speakNext() {
+    const line = lines[nextLine++];
+    if (!line) { stopReading(); return; }
+    const utterance = new window.SpeechSynthesisUtterance(line);
+    utterance.lang = locale();
+    const voices = window.speechSynthesis.getVoices?.() ?? [];
+    const voice = voices.find(v => v.lang.toLowerCase() === utterance.lang.toLowerCase());
+    if (voice) utterance.voice = voice;
+    utterance.onend = () => { if (reading === utterance) speakNext(); };
+    utterance.onerror = () => { if (reading === utterance) stopReading(); };
+    reading = utterance;
+    updateSpeechButton(button);
+    window.speechSynthesis.speak(utterance);
+  }
+  speakNext();
+}
+
+function pageTitle(step) {
+  return t(step.label) + (step.total > 1 ? ` (${step.part}/${step.total})` : '');
+}
+
+function paginateLetter() {
+  const previous = PAGES[page];
+  $('letterPager').hidden = $('letterNavigation').hidden = false;
+  // One step per section; long sections scroll normally.
+  PAGES = LETTER_SECTIONS.flatMap(([label, glyph, draw]) => {
+    const html = draw();
+    return html ? [{label, glyph, html, part:1, total:1}] : [];
+  });
+  // Review notices (warnings / items to check) open the first step.
+  if (PAGES[0]) PAGES[0].html = letterReview() + PAGES[0].html;
+  page = previous ? Math.max(0, PAGES.findIndex(step => step.label === previous.label)) : 0;
+  renderLetter();
+}
+
+// Re-render the open letter after text size or language changes.
+function refreshLetter() {
+  if (screen !== 'letter') return;
+  stopReading();
+  paginateLetter();
+}
+
+function renderLetter() {
+  const step = PAGES[page];
+  $('letterPager').hidden = $('letterNavigation').hidden = !step;
+  const tint = {timeInHospital:'stay', whyHospital:'admission', doctorFindings:'diagnoses', medicalHistory:'history',
+    testsDuringStay:'tests', whatHappened:'treatment', conditionLeaving:'leaving'};
+  $('letterHeading').setAttribute('data-tint', tint[step?.label] || '');
+  $('letterHeading').innerHTML = step ? sectionHeading(h(pageTitle(step)), step.glyph, 'h2') : '';
+  $('letterRead').hidden = !canRead || !step;
+  updateSpeechButton($('letterRead'));
+  updateSpeechButton($('guidedRead'));
+  $('track').innerHTML = step ? `<div class="slide letter-story">${step.html}</div>`
+    : `${letterReview()}<p class="letter-empty-message">${t('emptyLetter')}</p>`;
+  if (!step) {
+    $('dots').innerHTML = '';
+    $('stepname').textContent = '';
+    return;
+  }
+  $('dots').innerHTML = PAGES.map((part, i) => `<button class="dot ${i === page ? 'on' : ''}" data-go="${i}"${i === page ? ' aria-current="step"' : ''} aria-label="${h(pageTitle(part))}"></button>`).join('');
+  const dots = $('dots');
+  const currentDot = dots.querySelector?.('.on');
+  if (currentDot) dots.scrollLeft = currentDot.offsetLeft - (dots.clientWidth - currentDot.offsetWidth) / 2;
+  $('prev').disabled = page === 0;
+  $('next').innerHTML = t(page === PAGES.length - 1 ? 'finish' : 'next') + ' ' + icon('right');
+  $('stepname').textContent = t('step', {current:page + 1, total:PAGES.length});
+}
+
+function letterReview() {
+  const providerLabels = {pasted:'pastedSource', server:'readerSource', mock:'testSource'};
+  const issues = paramRows().flatMap(row => row.issues).filter(issue => hasLetterValue(issue.message));
+  const warns = arr(env?.warnings).filter(hasLetterValue);
+  const provider = env?.extractor_provider;
+  const status = env?.review_status;
+  const tags = [
+    status === 'ready_for_review' ? `<span class="tag ok">${icon('check')} ${t('ready')}</span>`
+      : status === 'review_needed' ? `<span class="tag">${icon('circle')} ${t('reviewNeeded')}</span>` : '',
+    provider === 'sample-fixture' ? `<span class="tag">${t('sampleNotice')}</span>`
+      : hasLetterValue(provider) ? `<span class="tag">${h(t('source', {provider:Object.hasOwn(providerLabels, provider) ? t(providerLabels[provider]) : provider}))}</span>` : ''
+  ].join('');
+  let n = '';
+  if (warns.length) n += `<div class="banner">${warns.map(h).join('<br>')}</div>`;
+  if (issues.length) n += `<div class="banner ${issues.length > 5 ? 'red' : ''}"><strong>${plural('reviewCount', issues.length)}</strong><ul>${issues.slice(0, 4).map(i => `<li><code>${h(i.path)}</code> — ${h(i.message)}</li>`).join('')}${issues.length > 4 ? `<li>${t('andMore', {count:issues.length - 4})}</li>` : ''}</ul></div>`;
+  return tags || n ? `<aside class="panel letter-review"><h2>${t('letterReview')}</h2>${tags}${n}</aside>` : '';
+}
+
+function screenHeader(key, illustrated = true) {
+  const dark = document.documentElement?.getAttribute('data-theme') === 'dark';
+  return `<header class="screen-header${illustrated ? '' : ' compact-header'}">
+    ${illustrated ? art(key === 'medications' ? 'tablet' : 'appointments', 'section-art') : ''}
+    <h1 class="screen-title">${t(key)}</h1>
+    ${canRead ? `<button class="theme-toggle audio-toggle" type="button" data-read title="${speechLabel()}" aria-label="${speechLabel()}" aria-pressed="false">${icon('speaker')}</button>` : ''}
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="${t(dark ? 'lightSwitch' : 'darkSwitch')}" title="${t(dark ? 'lightMode' : 'darkMode')}">${icon('moon')}${icon('sun')}</button>
+  </header>`;
+}
+
+function render() {
+  document.body.classList.toggle('letter-open', screen === 'letter');
+  for (const id of [...TABS.map(([id]) => id), ...GUIDED_SCREENS]) $(id).hidden = id !== screen;
+  $('guidedHeader').hidden = !GUIDED_SCREENS.includes(screen);
+  if (!$('guidedHeader').hidden) renderGuided();
+  $('bottomNav').innerHTML = TABS.map(([id, label, glyph]) => `<button type="button" data-screen="${id}" ${id === screen ? 'class="active" aria-current="page"' : ''}>${tabIcon(glyph, id === screen)}<span class="tab-long">${t(label)}</span>${id === 'letter' ? `<span class="tab-short" aria-hidden="true">${t('letterTabShort')}</span>` : ''}</button>`).join('');
+  if (screen === 'letter') paginateLetter();
+  else if (screen === 'medications') $('medications').innerHTML = `${screenHeader('medications', Boolean(meds().length))}<div class="screen-stack">${slideMedication() || `<p>${t('noMedicines')}</p>`}</div>`;
+  else if (screen === 'appointments') {
+    const content = followUp() + careContact();
+    $('appointments').innerHTML = `${screenHeader('appointments', Boolean(content))}<div class="screen-stack">${content || `<p>${t('noAppointments')}</p>`}</div>`;
+  }
+  else if (screen === 'more') $('moreHelp').innerHTML = helpCard();
+}
+
+function showScreen(id) {
+  stopReading();
+  // Opening the letter from another screen always starts at the first step.
+  if (id === 'letter' && screen !== 'letter') { PAGES = []; page = 0; }
+  clearTimeout(guideTimer);
+  if (id === 'guide') {
+    guidePhase = guideMotion?.matches ? 'both' : 'confused';
+    if (guidePhase === 'confused') guideTimer = setTimeout(finishGuide, 2500);
+  }
+  if (id === 'important' && (screen === 'more' || screen === 'guide')) importantBack = screen;
+  screen = id;
+  if ($('guidedLanguages').matches?.(':popover-open')) $('guidedLanguages').hidePopover();
+  if (id !== 'letter' && $('letterLanguages').matches?.(':popover-open')) $('letterLanguages').hidePopover();
+  render();
+  if (!$('jsonDialog').open && $('gate').hidden) $('main').focus({preventScroll:true});
+  window.scrollTo(0, 0);
+}
+
+function go(i) {
+  if (!PAGES.length) return;
+  const next = i >= PAGES.length ? 0 : Math.max(0, i);
+  if (next === page) return;
+  stopReading();
+  page = next;
+  renderLetter();
+  window.scrollTo(0, 0);
+}
+
+function toast(message, error = false) {
+  const el = $('toast');
+  ($('jsonDialog').open ? $('jsonDialog') : document.body).append(el);
+  const glyph = document.createElement('span');
+  glyph.className = 'toast-icon';
+  glyph.innerHTML = icon(error ? 'warning' : 'check');
+  el.replaceChildren(glyph, document.createTextNode(message));
+  el.classList.toggle('error', error);
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+class InterfaceError extends Error {
+  constructor(key, vars) {
+    super(t(key, vars));
+    this.messageKey = key;
+    this.vars = vars;
+  }
+}
+function normalizeExtraction(input, source) {
+  if (input && Object.hasOwn(input, 'extraction')) input = input.extraction;
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new InterfaceError('jsonObject');
+  // Versioned envelopes share this shape in both 1.0.0 and 1.1.0.
+  if (Object.hasOwn(input, 'data')) {
+    if (input.data !== null && (typeof input.data !== 'object' || Array.isArray(input.data))) {
+      throw new InterfaceError('jsonData');
+    }
+    return input;
+  }
+  return {schema_id:'myoncare-discharge', schema_version:'1.0.0', data:input, evidence:{}, warnings:[], validation_issues:[], review_status:'review_needed', ocr_provider:source, extractor_provider:source};
+}
+function setEnv(e, back = 'more') {
+  env = normalizeExtraction(e, 'pasted');
+  guideBack = back;
+  filter = 'all'; paramFilter = 'all'; page = 0;
+  PAGES = [];
+  showScreen('guide');
+}
+
+/* ---------- guided introduction ---------- */
+const GUIDED_SCREENS = ['guide', 'important', 'deeper'];
+const guideMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+let guideTimer, guidePhase = 'confused', guideBack = 'more', importantBack = 'guide';
+
+let characterCount = 0;
+function character(variant) {
+  // Each screen has its own gradient, even while hidden.
+  const uid = variant + (++characterCount);
+  return `<svg class="guide-character" viewBox="-12 -12 284 284" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hg-${uid}" x2="100%" y2="100%">
+        <stop stop-color="#ec4899"/><stop offset="1" stop-color="#f97316"/>
+      </linearGradient>
+      <clipPath id="portrait-${uid}"><circle cx="130" cy="130" r="136"/></clipPath>
+    </defs>
+    <circle cx="130" cy="130" r="138" fill="#efeefe" stroke="#dcd6fb" stroke-width="4"/>
+    <g clip-path="url(#portrait-${uid})">
+      <!-- Coat, pink top and stethoscope -->
+      <path d="M33 272v-27c0-42 35-62 79-67h38c43 5 77 25 77 67v27Z" fill="#fcfbff"/>
+      <path d="M99 185q31-16 63 0l-9 87h-45Z" fill="#e9b3c5"/>
+      <path d="M113 145h34v31l11 7q-9 18-28 18t-28-18l11-7Z" fill="#f1c3aa"/>
+      <path d="M121 169q2 13 9 15t9-15" fill="none" stroke="#b68a49" stroke-width="1.2"/>
+      <circle cx="130" cy="185" r="2.2" fill="none" stroke="#b68a49" stroke-width="1.2"/>
+      <path d="m101 180-22 8-10 30 21 2-7 11 23 41h15Zm58 0 22 8 10 30-21 2 7 11-23 41h-15Z" fill="#e2dcf2"/>
+      <path d="m101 180-24 8-5 26 21 2-6 13 25 43h10Zm58 0 24 8 5 26-21 2 6 13-25 43h-10Z" fill="#fff"/>
+      <path d="M98 184c-11 8-16 19-15 31m79-31c11 9 15 26 8 37-6 11-23 9-23 21" fill="none" stroke="#302f35" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M76 215v8a7 7 0 0 0 14 0v-8m-14 0h2m10 0h2" fill="none" stroke="#302f35" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="147" cy="244" r="5.5" fill="#c8cbd1" stroke="#302f35" stroke-width="2.5"/>
+      <g class="guide-chest-heart" transform="translate(180 216) scale(.63)">
+        <path d="M16 27 5.5 17c-7-7 2-15 8-9l2.5 2.5c6-4 5-9 1-8s-4 6-1 8L18.5 8c6-6 15 2 8 9Z" fill="none" stroke="url(#hg-${uid})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g class="guide-head">
+        <path d="M66 84c0-39 25-63 63-63 41 0 65 28 66 68l1 55c1 15 5 23 13 30-18 8-34 5-48-5l-61 1c-13 12-32 12-47 4 10-9 13-22 13-36Z" fill="#95715d"/>
+        <path d="M74 101c0-36 22-62 48-65 30-5 61 23 64 58l2 49q0 17 9 31-18 1-34-12H97q-14 12-32 12c9-11 9-33 9-73Z" fill="#805c4e"/>
+        <ellipse cx="85" cy="108" rx="8" ry="12" fill="#f1c3aa"/>
+        <ellipse cx="175" cy="108" rx="8" ry="12" fill="#f1c3aa"/>
+        <path d="M85 84q5-43 46-44 37 2 44 42v27c0 28-20 51-45 51s-45-23-45-51Z" fill="#f1c3aa"/>
+        <path d="M69 103C66 64 82 34 116 26c7-2 13-2 17 0 39-2 62 28 62 68l1 55q1 17 13 25-13 2-25-2c-9-7-12-25-10-44 2-15 3-34-1-48-23-4-42-17-52-35-12 20-24 29-36 34-5 14-5 35-4 49q4 35-12 47l-16-1c17-15 13-43 16-71Z" fill="#a27b62"/>
+        <path d="M72 95q2-48 45-67c-16 4-39 22-46 43Zm60-67c31 4 53 25 58 65 2 24-2 55 8 73-7-6-12-20-13-40l-2-35c-3-28-21-49-51-63Z" fill="#bb9274" opacity=".68"/>
+        <path d="M84 116v4m92-4v4" stroke="#b89155" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="84" cy="122" r="2.4" fill="#d7ad65"/>
+        <circle cx="176" cy="122" r="2.4" fill="#d7ad65"/>
+        <ellipse cx="100" cy="121" rx="9" ry="5" fill="#e79e9a" opacity=".54"/>
+        <ellipse cx="160" cy="121" rx="9" ry="5" fill="#e79e9a" opacity=".54"/>
+        <ellipse cx="107" cy="104" rx="5.1" ry="6.2" fill="#48342f"/>
+        <ellipse cx="153" cy="104" rx="5.1" ry="6.2" fill="#48342f"/>
+        <circle cx="108.5" cy="102" r="1.6" fill="#fff9f6"/>
+        <circle cx="154.5" cy="102" r="1.6" fill="#fff9f6"/>
+        <g class="guide-confused-face">
+          <path d="M98 94q8-5 16-5m32 0q8 0 16 5" fill="none" stroke="#795748" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M120 133q10 5 20 0" fill="none" stroke="#a05b60" stroke-width="2.1" stroke-linecap="round"/>
+        </g>
+        <g class="guide-happy-face">
+          <path d="M98 93q8-5 16-2m32 0q8-3 16 2" fill="none" stroke="#795748" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M118 131q12 6 24 0-4 8-12 8t-12-8Z" fill="#a05b60"/>
+        </g>
+      </g>
+      ${variant === 'deeper' ? `
+      <g transform="translate(-20 -20)">
+        <g class="guide-wave">
+          <path d="M242 199q-7-7-10-15l-7-11c-2-4 2-7 5-4l8 8-3-24c0-4 5-5 6-1l4 18 1-23c0-4 6-4 6 0l1 22 4-19c1-4 6-3 6 1l-3 21 6-12c2-3 6-1 5 3l-6 20q-3 10-10 17l-2 12-13-4Z" fill="#f1c3aa"/>
+          <path d="m239 197 19 4-2 11-20-4Z" fill="#e7e8ee"/>
+          <path d="m236 205 23 5-5 46q-3 22-17 24-16 2-18-14Z" fill="#fff"/>
+          <path d="m253 209 6 1-5 46q-3 22-17 24-8 1-13-4 18 2 23-22Z" fill="#e7e8ee"/>
+        </g>
+      </g>` : ''}
+      ${variant === 'guide' ? `
+      <g class="guide-questions" fill="none" stroke="#5b3df5" stroke-width="3" stroke-linecap="round">
+        <path d="M30 106c0-9 14-9 14-1 0 5-7 5-7 11m0 6h.01"/>
+        <path d="M215 69c0-10 15-10 15-1 0 6-8 6-8 12m0 6h.01"/>
+        <path d="M42 65c0-7 10-7 10 0 0 3-5 4-5 7m0 5h.01"/>
+      </g>
+      <g class="guide-bulb" transform="translate(-14 1)">
+        <circle cx="233" cy="76" r="24" fill="#ffdf84" opacity=".46"/>
+        <path d="M226 84c0-5-5-7-5-13a12 12 0 0 1 24 0c0 6-5 8-5 13v3h-14z" fill="#ffd564"/>
+        <path d="M226 86h14v4a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#876537"/>
+        <path d="M233 84v-9m-4-3 4 3 4-3m-4-20v-3m-17 9-3-3m37 3 3-3" fill="none" stroke="#a67523" stroke-width="1.8" stroke-linecap="round"/>
+      </g>` : ''}
+    </g>
+  </svg>`;
+}
+
+function importantCards() {
+  const strings = items => arr(items).filter(item => typeof item === 'string' && item.trim());
+  const list = items => items.length ? `<ul class="letter-list">${items.map(item => `<li class="letter-value">${h(item)}</li>`).join('')}</ul>` : '';
+  const card = (key, content, glyph = 'warning', warning = true) =>
+    content ? letterCard(t(key), content, glyph, warning ? 'guided-warning' : '') : '';
+  const allergies = [g('anamnesis.allergies'), g('other.allergies')];
+  const allergyItems = [...new Set(allergies.flatMap(allergy =>
+    allergy?.status === 'not_stated' || allergy?.status === 'explicitly_none' ? [] : strings(allergy?.items)))];
+  const messages = [...strings(env?.warnings), ...strings(arr(env?.validation_issues).map(issue => issue?.message))];
+  const medicines = meds();
+  const medicineList = items => items.length ? `<ul class="guided-medicines">${items.map(m =>
+    `<li>${medicineDetails(m)}</li>`).join('')}</ul>` : '';
+  const started = medicines.filter(m => m.status === 'started');
+  const work = g('benefits_and_work');
+  const warnings = [
+    card('allergies', list(allergyItems)),
+    card('guideResistant', list(strings(g('diagnoses.multidrug_resistant_organisms')))),
+    card('infections', list(strings(g('diagnoses.infections')))),
+    card('guideCheck', messages.length ? `<p>${plural('reviewCount', messages.length)}</p>${list(messages)}` : ''),
+    card('guideStopped', medicineList(medicines.filter(m => m.status === 'stopped'))),
+    card('guideComplications', list(strings(g('hospital_course.complications')))),
+    card('guideSymptoms', list(strings(g('health_status_at_discharge.persisting_symptoms')))),
+    card('guidePending', list(strings(g('follow_up.pending_test_results'))))
+  ].join('');
+  const information = [
+    card('allergies', allergies.some(allergy => allergy?.status === 'explicitly_none') ?
+      `<p>${t('allergiesNone')}</p>` : '', 'check', false),
+    card('guideReason', list(strings(arr(g('diagnoses.main')).map(item => item?.text))), 'heart', false),
+    card('guideNew', started.length ? `<p>${plural('guideMedicineCount', started.length)}</p>${medicineList(started)}` : '', 'tablet', false),
+    card('guideAppointments', list([...strings(g('follow_up.appointments')), ...strings(g('follow_up.doctors'))].slice(0, 4)), 'appointments', false),
+    card('sickNote', work?.unable_to_work === true ?
+      `<p>${t('unable')}</p>${kv(row('until', work.documented_until, dateVal(work.documented_until)))}` : '', 'page', false)
+  ].join('');
+  const grid = cards => cards ? `<div class="guided-grid">${cards}</div>` : '';
+  return warnings || information ? grid(warnings) + grid(information) : `<p class="guided-empty">${t('guideEmpty')}</p>`;
+}
+
+function updateGuide() {
+  $('guide').dataset.phase = guidePhase;
+  $('guideConfused').hidden = guidePhase === 'happy';
+  $('guideHappy').hidden = guidePhase === 'confused';
+  const button = $('guideContinue');
+  button.textContent = t(guidePhase === 'confused' ? 'guideContinue' : 'guideShow');
+}
+function finishGuide() {
+  clearTimeout(guideTimer);
+  stopReading();
+  guidePhase = guideMotion?.matches ? 'both' : 'happy';
+  updateGuide();
+}
+function renderGuided() {
+  $('guidedRead').hidden = !canRead;
+  updateSpeechButton($('guidedRead'));
+  if (screen === 'guide') updateGuide();
+  if (screen === 'important') $('importantCards').innerHTML = importantCards();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  if (button.dataset.language) {
+    setLanguage(button.dataset.language);
+    if (!gate.hidden && $('gateLanguages').matches?.(':popover-open')) {
+      // First screen (scan / upload / demo): language picker in the gate header.
+      $('gateLanguages').hidePopover();
+      $('gateLanguage').focus({preventScroll:true});
+    } else if (screen === 'letter') {
+      $('letterLanguages').hidePopover();
+      letterLanguage.focus({preventScroll:true});
+    } else if (GUIDED_SCREENS.includes(screen)) {
+      $('guidedLanguages').hidePopover();
+      $('guidedLanguage').focus({preventScroll:true});
+    } else $('languageOptions').querySelector('[aria-pressed="true"]')?.focus();
+  } else if ('read' in button.dataset) toggleReading(button);
+  else if (button.dataset.guided === 'continue') {
+    if (guidePhase === 'confused') finishGuide();
+    else showScreen('important');
+  } else if (button.dataset.guided === 'back') {
+    if (screen === 'deeper') showScreen('important');
+    else if (screen === 'important') showScreen(importantBack);
+    else if (guideBack === 'verify') {
+      stopReading();
+      pending = env;
+      openGate('verify');
+    } else {
+      showScreen('more');
+      if (guideBack === 'json') $('btnJson').click();
+    }
+  } else if (button.dataset.screen) showScreen(button.dataset.screen);
+  else if (button.dataset.go != null) { go(+button.dataset.go); $('dots').querySelector('.on').focus(); }
+  else if (button.dataset.filter) { stopReading(); filter = button.dataset.filter; render(); }
+  else if (button.dataset.pf) { paramFilter = button.dataset.pf; stopReading(); renderLetter(); $('track').querySelector?.('.pf.on')?.focus({preventScroll:true}); }
+  else if (button.id === 'pdfBtn') downloadPdf();
+});
+$('prev').onclick = () => { go(page - 1); $('stepname').focus({preventScroll:true}); };
+$('next').onclick = () => { go(page + 1); $('stepname').focus({preventScroll:true}); };
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || screen !== 'letter' ||
+      e.target.closest('input, textarea, select, [contenteditable], .ptable') ||
+      $('jsonDialog').open || !gate.hidden || $('letterLanguages').matches?.(':popover-open')) return;
+  e.preventDefault();
+  const fromDot = e.target.closest('[data-go]');
+  go(page + (e.key === 'ArrowRight' ? 1 : -1));
+  if (fromDot) $('dots').querySelector('.on')?.focus();
+  else $('stepname').focus({preventScroll:true});
+});
+let touchStart;
+$('stage').addEventListener('touchstart', e => {
+  touchStart = e.touches.length === 1 && !e.target.closest('.ptable') ? e.touches[0] : null;
+}, {passive:true});
+$('stage').addEventListener('touchcancel', () => { touchStart = null; });
+$('stage').addEventListener('touchend', e => {
+  if (!touchStart) return;
+  const dx = e.changedTouches[0].clientX - touchStart.clientX;
+  const dy = e.changedTouches[0].clientY - touchStart.clientY;
+  touchStart = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) go(page + (dx < 0 ? 1 : -1));
+});
+const params = new URLSearchParams(window.location.search);
+function httpOrigin(value) {
+  if (typeof value !== 'string' || !/^https?:\/\/[^/?#@\\\s]+\/?$/i.test(value)) return '';
+  try {
+    const url = new URL(value);
+    if (['http:', 'https:'].includes(url.protocol) && url.pathname === '/' &&
+        url.href === url.origin + '/') return url.origin;
+  } catch {}
+  return '';
+}
+const apiBase = httpOrigin(params.get('api')) || httpOrigin(window.MYONCARE_CONFIG?.apiBase);
+
+/* ---------- intro: scan -> "Is this you?" -> guided screens ---------- */
+const gate = $('gate'), gateBody = $('gateBody');
+let gStep = 'welcome', stream = null, scanning = false, camNote = null, pending = null, gateVersion = 0;
+const pages = [];
+const maxPages = 20, maxUploadBytes = 10485760, photoUploadBudget = 9.5 * 1024 ** 2;
+let addingPages = false, cameraRequested = false;
+const delay = ms => new Promise(r => setTimeout(r, ms));
+function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
+function clearPages() {
+  for (const page of pages) URL.revokeObjectURL(page.preview);
+  pages.length = 0;
+  addingPages = false;
+  $('pageStatus').textContent = '';
+}
+function closeGate() {
+  gateVersion++;
+  stopCam();
+  clearPages();
+  pending = null;
+  gate.hidden = true;
+  $('main').inert = $('bottomNav').inert = false;
+}
+function openGate(step, useCamera = true) {
+  gateVersion++;
+  stopCam();
+  clearPages();
+  gStep = step;
+  scanning = false;
+  camNote = null;
+  cameraRequested = false;
+  $('main').inert = $('bottomNav').inert = true;
+  gate.hidden = false;
+  drawGate();
+  if (step === 'cam' && useCamera) return startCam();
+}
+async function startCam() {
+  cameraRequested = true;
+  const version = gateVersion;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camNote = {key:'noCamera'}; drawGate(); return; }
+  try {
+    const camera = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}, audio: false});
+    if (version !== gateVersion || gStep !== 'cam') { camera.getTracks().forEach(t => t.stop()); return; }
+    stream = camera;
+  } catch {
+    if (version !== gateVersion || gStep !== 'cam') return;
+    camNote = {key:'cameraDenied'};
+  }
+  drawGate();
+}
+function scanPaper() {
+  return `<div class="paper"><b>${t('releaseLetter')}</b>${t('admissionRelease')}<u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div>`;
+}
+function cameraNote() {
+  if (camNote.key !== 'readError') return t(camNote.key);
+  return t(camNote.key, {detail:camNote.detailKey ? t(camNote.detailKey, camNote.vars) : camNote.detail});
+}
+function drawGate() {
+  gate.setAttribute('aria-label', t('scanDialog'));
+  if (gStep === 'welcome') {
+    gateBody.innerHTML = `<div class="gate-body">${art('camera', 'section-art')}<h2>${t('yourLetter')}</h2><p>${t('scanPrivacy')}</p>
+      <div class="gsteps"><div class="gstep"><i>1</i>${t('scanYourLetter')}</div><div class="gstep"><i>2</i>${t('checkIdentity')}</div><div class="gstep"><i>3</i>${t('readByPage')}</div></div><div class="gspacer"></div>
+      <button class="gbtn" data-g="scan">${icon('camera')} ${t('scanLetter')}</button><button class="gbtn alt" data-g="file">${icon('upload')} ${t('uploadFile')}</button><button class="gbtn alt" data-g="sample">${t('trySample')}</button>${env ? `<button class="gbtn ghost" data-g="cancel">${t('cancel')}</button>` : ''}</div>`;
+  } else if (gStep === 'cam') {
+    const hint = scanning ? t('reading') : (camNote ? cameraNote() : stream ? t('holdLetter') : '');
+    const count = pages.length;
+    const plural = count === 1 ? 'One' : language === 'uk' && count >= 2 && count <= 4 ? 'Few' : 'Many';
+    const counter = t('photoCount' + plural, {count});
+    const previousVideo = stream && $('camVideo');
+    gateBody.innerHTML = `<p class="page-hint">${t('photoPageHint')}</p>
+      <div class="cam">${stream ? '<video id="camVideo" autoplay playsinline muted></video>' : scanPaper()}${hint ? `<div class="camhint">${h(hint)}</div>` : ''}
+      <div class="brk tl"></div><div class="brk tr"></div><div class="brk bl"></div><div class="brk br"></div>${scanning ? '<div class="scanline"></div>' : `<button class="shutter" data-g="shutter" aria-label="${t('scan')}">${icon('camera')}</button>`}</div>
+      <div class="camfoot">
+        <p class="page-count" aria-hidden="true">${h(counter)}</p>
+        ${count ? `<ol class="page-tray">${pages.map(({preview}, i) => `<li><img src="${h(preview)}" alt=""><span class="page-number" aria-hidden="true">${i + 1}</span><button class="page-remove" type="button" data-g="remove" data-page="${i}" aria-label="${h(t('removePhotoPage', {page:i + 1}))}" ${scanning ? 'disabled' : ''}>✕</button></li>`).join('')}</ol>` : ''}
+        ${!scanning && count ? `<button class="gbtn alt" data-g="add">${t('addPhotoPage')}</button>
+          <button class="gbtn" data-g="read">${h(t('readPhotoPages', {pages:counter}))}</button>` : ''}
+        <button class="gbtn alt" data-g="file" ${scanning ? 'disabled' : ''}>${t('chooseFile')}</button>
+        <button class="gbtn ghost" data-g="sample">${t('sampleInstead')}</button><button class="gbtn ghost" data-g="cancel">${t('cancel')}</button>
+      </div>`;
+    const v = $('camVideo');
+    if (v && stream) {
+      if (previousVideo && previousVideo !== v) v.replaceWith(previousVideo);
+      else v.srcObject = stream;
+    }
+    const status = scanning ? t('reading') : counter;
+    if ($('pageStatus').textContent !== status) $('pageStatus').textContent = status;
+  } else if (gStep === 'verify') {
+    const d = pending?.data ?? null;
+    const nm = g('patient.name', d), dob = g('patient.date_of_birth', d), main = g('diagnoses.main.0.text', d);
+    const dates = [g('hospital_stay.admission_date', d), g('hospital_stay.discharge_date', d)].filter(hasLetterValue);
+    const stay = dates.length === 2 ? t('dateRange', {start:dateVal(dates[0]), end:dateVal(dates[1])}) : dateVal(dates[0]);
+    if (!hasLetterValue([nm, dob, dates, main])) {
+      gateBody.innerHTML = `<div class="gate-body"><h2>${t('noName')}</h2><p>${t(pending?.extractor_provider === 'mock' ? 'noPatientMock' : 'noPatient')}</p><div class="gspacer"></div>
+        <button class="gbtn" data-g="confirm">${t('reviewValues')}</button><button class="gbtn alt" data-g="scan">${t('rescan')}</button><button class="gbtn alt" data-g="sample">${t('useSample')}</button></div>`;
+    } else {
+      gateBody.innerHTML = `<div class="gate-body"><div class="gspacer"></div></div><div class="scrim"></div><div class="sheet" role="alertdialog" aria-label="${t('isYou')}"><h4>${t('isYou')}</h4><dl>${row('name', nm)}${row('born', dob, dateVal(dob))}${row('inHospital', dates, stay)}${row('mainReason', main)}</dl>
+        <button class="gbtn" data-g="confirm">${t('yesMe')}</button><button class="gbtn alt" data-g="wrong">${t('wrong')}</button></div>`;
+    }
+  } else if (gStep === 'wrong') {
+    gateBody.innerHTML = `<div class="gate-body"><h2>${t('notSaved')}</h2><p>${t('wrongBody')}</p><div class="gspacer"></div><button class="gbtn" data-g="scan">${t('rescan')}</button><button class="gbtn alt" data-g="cancel">${t('cancel')}</button></div>`;
+  }
+}
+async function extractBlob(blob, name) {
+  let r;
+  try {
+    r = await fetch(`${apiBase}/api/extract?filename=${encodeURIComponent(name)}`, {
+      method: 'POST', body: blob, headers: {'Content-Type': blob.type || 'application/octet-stream'}
+    });
+  } catch {
+    throw new InterfaceError('networkError');
+  }
+  const body = await r.json().catch(() => null);
+  if (!r.ok) {
+    const detail = body?.detail;
+    if (detail) throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+    throw new InterfaceError('serverError', {status:r.status});
+  }
+  return normalizeExtraction(body, 'server');
+}
+function imagesToPdf(images) {
+  const parts = ['%PDF-1.4\n'];
+  const offsets = [0];
+  let position = parts[0].length;
+  function append(part) {
+    parts.push(part);
+    position += typeof part === 'string' ? part.length : part.size;
+  }
+  function object(...contents) {
+    const id = offsets.length;
+    offsets.push(position);
+    append(`${id} 0 obj\n`);
+    contents.forEach(append);
+    append('\nendobj\n');
+  }
+  object('<< /Type /Catalog /Pages 2 0 R >>');
+  const kids = images.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+  object(`<< /Type /Pages /Kids [${kids}] /Count ${images.length} >>`);
+  for (const {blob, width, height} of images) {
+    const id = offsets.length;
+    const paint = `q ${width} 0 0 ${height} 0 0 cm /Photo Do Q\n`;
+    object(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}] /Resources << /XObject << /Photo ${id + 1} 0 R >> >> /Contents ${id + 2} 0 R >>`);
+    object(`<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${blob.size} >>\nstream\n`, blob, '\nendstream');
+    object(`<< /Length ${paint.length} >>\nstream\n`, paint, 'endstream');
+  }
+  return new Blob([...parts, `xref\n0 ${offsets.length}\n0000000000 65535 f \n`,
+    ...offsets.slice(1).map(offset => `${String(offset).padStart(10, '0')} 00000 n \n`),
+    `trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${position}\n%%EOF\n`],
+  {type:'application/pdf'});
+}
+async function encodePage(source, width, height, quality) {
+  const scale = Math.min(1, 1600 / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
+  try {
+    const ctx = canvas.getContext('2d', {alpha:false});
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+    if (!blob) throw new InterfaceError('captureError');
+    return {blob, width:canvas.width, height:canvas.height};
+  } finally {
+    canvas.width = canvas.height = 0;
+  }
+}
+async function encodeFile(file, quality) {
+  let bitmap;
+  if (typeof createImageBitmap === 'function') {
+    try { bitmap = await createImageBitmap(file, {imageOrientation:'from-image'}); } catch {}
+  }
+  if (bitmap) {
+    try { return await encodePage(bitmap, bitmap.width, bitmap.height, quality); }
+    finally { bitmap.close(); }
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return await encodePage(image, image.naturalWidth, image.naturalHeight, quality);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+function focusGate(selector) {
+  gateBody.querySelector?.(selector)?.focus();
+}
+async function addPhotoPages(sources, encode, focus) {
+  if (scanning || addingPages) return;
+  const available = maxPages - pages.length;
+  const version = gateVersion;
+  addingPages = true;
+  let failed = false;
+  try {
+    for (const source of sources.slice(0, available)) {
+      try {
+        const page = await encode(source);
+        if (version !== gateVersion) return;
+        pages.push({...page, preview:URL.createObjectURL(page.blob)});
+      } catch {
+        if (version !== gateVersion) return;
+        failed = true;
+      }
+    }
+  } finally {
+    if (version === gateVersion) addingPages = false;
+  }
+  if (sources.length > available) toast(t('photoPageLimit'), true);
+  else if (failed) toast(t('captureError'), true);
+  drawGate();
+  focusGate(focus);
+}
+async function pageUpload(version) {
+  if (pages.length === 1) return {blob:pages[0].blob, name:'scan.jpg'};
+  const images = pages.slice();
+  let blob = imagesToPdf(images);
+  for (const quality of [.7, .6]) {
+    if (blob.size <= photoUploadBudget) break;
+    const compressed = [];
+    for (const image of images) {
+      compressed.push(await encodeFile(image.blob, quality));
+      if (version !== gateVersion) return null;
+    }
+    blob = imagesToPdf(compressed);
+  }
+  if (blob.size > photoUploadBudget) throw new InterfaceError('photoPagesTooLarge');
+  return {blob, name:`release-letter-${images.length}-pages.pdf`};
+}
+async function handleScan(file) {
+  if (scanning || addingPages) return;
+  const version = gateVersion;
+  scanning = true; drawGate();
+  try {
+    const upload = file || await pageUpload(version);
+    if (version !== gateVersion) return;
+    if (upload.blob.size > maxUploadBytes) throw new InterfaceError(file ? 'pdfUploadTooLarge' : 'photoPagesTooLarge');
+    const [res] = await Promise.all([extractBlob(upload.blob, upload.name), delay(1300)]);
+    if (version !== gateVersion) return;
+    scanning = false; stopCam(); clearPages();
+    pending = res;
+    gStep = 'verify';
+    drawGate();
+    focusGate('[data-g="confirm"]');
+  } catch (err) {
+    if (version !== gateVersion) return;
+    scanning = false;
+    const directMessage = ['networkError', 'photoPagesTooLarge', 'pdfUploadTooLarge'].includes(err.messageKey);
+    camNote = directMessage ? {key:err.messageKey}
+      : {key:'readError', detail:err.message, detailKey:err.messageKey, vars:err.vars};
+    drawGate();
+    focusGate(file ? '[data-g="file"]' : '[data-g="read"]');
+    toast(cameraNote(), true);
+  }
+}
+gate.addEventListener('click', async e => {
+  const button = e.target.closest('[data-g]'); if (!button) return; const a = button.dataset.g;
+  if (a === 'scan') openGate('cam');
+  else if (a === 'sample') tryDemo();
+  else if (a === 'file' && !scanning) $('fileInput').click();
+  else if (a === 'cancel') {
+    if (env) closeGate();
+    else { pending = null; openGate('welcome'); }
+  }
+  else if (a === 'confirm') { setEnv(pending, 'verify'); closeGate(); $('main').focus({preventScroll:true}); toast(t('letterLoaded')); }
+  else if (a === 'wrong') { pending = null; openGate('wrong'); }
+  else if (a === 'add') focusGate('[data-g="shutter"]');
+  else if (a === 'read' && pages.length) return handleScan();
+  else if (a === 'remove' && !scanning && !addingPages) {
+    const index = Number(button.dataset.page);
+    const [removed] = pages.splice(index, 1);
+    URL.revokeObjectURL(removed.preview);
+    drawGate();
+    focusGate(pages.length ? `[data-page="${Math.min(index, pages.length - 1)}"]` : '[data-g="shutter"]');
+  } else if (a === 'shutter') {
+    if (scanning || addingPages) return;
+    if (!cameraRequested) {
+      const version = gateVersion;
+      await startCam();
+      if (version === gateVersion && !scanning) focusGate('[data-g="shutter"]');
+      return;
+    }
+    const v = $('camVideo');
+    if (!v?.videoWidth || !stream) { $('fileInput').click(); return; }
+    return addPhotoPages([v], video => encodePage(video, video.videoWidth, video.videoHeight, .82), '[data-g="shutter"]');
+  }
+});
+const textSize = $('textSize');
+const textSizeKey = 'myoncare-text-size';
+function applyTextSize(size) {
+  const valid = ['normal', 'large', 'extra-large'].includes(size) ? size : 'normal';
+  document.documentElement?.setAttribute('data-text-size', valid);
+  textSize.value = valid;
+  refreshLetter();
+}
+try { applyTextSize(localStorage.getItem(textSizeKey)); } catch { applyTextSize('normal'); }
+textSize.onchange = () => {
+  applyTextSize(textSize.value);
+  try { localStorage.setItem(textSizeKey, textSize.value); } catch {}
+};
+function tryDemo() { pending = structuredClone(window.SAMPLE_ENVELOPE); openGate('verify'); }
+$('btnSample').onclick = tryDemo;
+$('btnUpload').onclick = () => openGate('welcome');
+$('fileInput').onchange = ev => {
+  const files = Array.from(ev.target.files);
+  ev.target.value = '';
+  if (!files.length || scanning || addingPages) return;
+  const hasPdf = files.some(file => file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
+  if (hasPdf && files.length !== 1) {
+    toast(t('choosePhotosOrPdf'), true);
+    return;
+  }
+  if (gate.hidden || gStep !== 'cam') openGate('cam', false);
+  if (hasPdf) return handleScan({blob:files[0], name:files[0].name});
+  return addPhotoPages(files, file => encodeFile(file, .82), '[data-g="read"]');
+};
+$('btnJson').onclick = () => { $('jsonErr').textContent = ''; $('jsonText').value = JSON.stringify(env, null, 2); $('jsonDialog').showModal(); };
+$('jsonClose').onclick = () => $('jsonDialog').close();
+$('jsonApply').onclick = () => { try { const j = JSON.parse($('jsonText').value); if (!j || typeof j !== 'object' || Array.isArray(j)) throw new InterfaceError('jsonObject'); setEnv(j, 'json'); $('jsonDialog').close(); $('main').focus({preventScroll:true}); toast(t('jsonApplied')); } catch (e) { $('jsonErr').textContent = e instanceof SyntaxError ? t('invalidJson') : t('labelValue', {label:t('invalidJson'), value:e.message}); toast($('jsonErr').textContent, true); } };
+$('jsonDownload').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('jsonText').value], {type:'application/json'})); a.download = 'release-letter-envelope.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+
+/* ---------- client-side PDF (no libraries) ---------- */
+function makePdf(doc) {
+  // Helvetica uses Windows-1252. Use the browser's fonts for other scripts.
+  const winAnsi = '€\u0000‚ƒ„…†‡ˆ‰Š‹Œ\u0000Ž\u0000\u0000‘’“”•–—˜™š›œ\u0000žŸ';
+  const byte = c => c.codePointAt(0) <= 255 ? c.codePointAt(0) : winAnsi.includes(c) ? 128 + winAnsi.indexOf(c) : -1;
+  const PAGE_W = 595, PAGE_H = 842, MARGIN = 50, RIGHT = PAGE_W - MARGIN, CONTENT_W = RIGHT - MARGIN;
+  const LABEL_W = 150, VALUE_X = MARGIN + LABEL_W, VALUE_W = RIGHT - VALUE_X;
+  const BOTTOM = 80, TOP = 790;
+  const INK = '#2b2b2b', LABEL = '#6b6b78', MUTED = '#8a8a96', PURPLE = '#5b3df5', RULE = '#dcd6fb', PINK = '#ec4899', ORANGE = '#f97316';
+  const allText = [doc.title, doc.subtitle, doc.note, doc.status, doc.footerLeft, doc.footer(1, 1), 'myoncare',
+    ...doc.facts.flatMap(f => [f.label, f.value]),
+    ...doc.sections.flatMap(s => [s.title, ...s.rows.flatMap(([label, value]) => [label, ...[].concat(value)])])];
+  const raster = allText.some(text => Array.from(String(text ?? '')).some(c => byte(c) < 0));
+  const canvas = raster ? document.createElement('canvas') : null;
+  const ctx = canvas?.getContext('2d');
+  const font = (size, bold) => `${bold ? 'bold' : 'normal'} ${size}px "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`;
+  const graphemes = Intl.Segmenter && new Intl.Segmenter(locale(), {granularity:'grapheme'});
+  const segments = value => graphemes ? Array.from(graphemes.segment(value), item => item.segment) : Array.from(value);
+  // Approximate Helvetica advance widths when no canvas is available.
+  const helv = (value, size, bold) => Array.from(value).reduce((sum, c) => sum + size * (
+    /[ijl.,:;'!|()\[\]\/ftI]/.test(c) ? 0.28 : /[mwMW@]/.test(c) ? 0.85 : /[A-Z]/.test(c) ? 0.68 : /\d/.test(c) ? 0.556 : 0.52) + (bold ? size * 0.03 : 0), 0);
+  const width = (value, size, bold) => {
+    if (!ctx) return helv(value, size, bold);
+    ctx.font = font(size, bold);
+    return ctx.measureText(value).width;
+  };
+  const wrap = (text, size, bold, max) => {
+    const out = [];
+    const fits = value => width(value, size, bold) <= max;
+    for (const paragraph of String(text).split(/\r\n|[\r\n]/)) {
+      let line = '';
+      for (const part of paragraph.match(/[^\s]+\s*|\s+/gu) ?? []) {
+        if (line && !fits(line + part.trimEnd())) { out.push(line.trimEnd()); line = ''; }
+        if (fits(part.trimEnd())) { line += part; continue; }
+        for (const segment of segments(part)) {
+          if (line && !fits(line + segment)) { out.push(line.trimEnd()); line = ''; }
+          line += segment;
+        }
+      }
+      out.push(line.trimEnd());
+    }
+    return out;
+  };
+
+  // Layout: each page holds drawing items with PDF coordinates (origin bottom-left).
+  const pages = [[]];
+  let page = pages[0], y = TOP;
+  const rect = (x, yy, w, h, fill) => page.push({k:'rect', x, y:yy, w, h, fill});
+  // Vector strokes: ops are ['m', x, y], ['l', x, y] or ['c', x1, y1, x2, y2, x, y] in PDF coordinates.
+  const stroke = (ops, color, lw, close) => page.push({k:'path', ops, color, lw, close});
+  const text = (x, yy, t, size, color, bold) => { if (t) page.push({k:'text', x, y:yy, t, size, color, bold}); };
+  const newPage = () => { page = []; pages.push(page); y = TOP; };
+  const need = height => { if (y - height < BOTTOM) newPage(); };
+  const tick = (x, yy, color) => stroke([['m', x, yy + 4.5], ['l', x + 3.2, yy + 1], ['l', x + 9, yy + 9]], color, 1.8);
+  const dot = (x, yy, r, color) => {
+    const k = r * 0.5523;
+    stroke([['m', x - r, yy], ['c', x - r, yy + k, x - k, yy + r, x, yy + r], ['c', x + k, yy + r, x + r, yy + k, x + r, yy], ['c', x + r, yy - k, x + k, yy - r, x, yy - r], ['c', x - k, yy - r, x - r, yy - k, x - r, yy]], color, r * 2, true);
+  };
+
+  // Header: heart outline (32x32 box at 1.2x), brand name, title and subtitle.
+  const SC = 1.2, HX = MARGIN, HY = TOP;
+  const hp = (px, py) => [HX + px * SC, HY - py * SC];
+  const heart = (...pts) => pts.map(([op, ...n]) => [op, ...n.flatMap((v, i) => i % 2 ? [] : [hp(v, n[i + 1])[0], hp(v, n[i + 1])[1]])]);
+  stroke(heart(['m', 18.5, 8], ['c', 24.5, 2, 33.5, 10, 26.5, 17], ['l', 16, 27]), ORANGE, 2.2);
+  stroke(heart(['m', 16, 27], ['l', 5.5, 17], ['c', -1.5, 10, 7.5, 2, 13.5, 8], ['l', 16, 10.5], ['c', 22, 6.5, 21, 1.5, 17, 2.5], ['c', 13, 3.5, 13, 8.5, 16, 10.5], ['l', 18.5, 8]), PINK, 2.2);
+  text(MARGIN + 38 * SC + 8, TOP - 28, 'myoncare', 20, INK, true);
+  y = TOP - 38 * SC - 18;
+  const titleLines = wrap(doc.title, 22, true, CONTENT_W);
+  titleLines.forEach((line, i) => text(MARGIN, y - 18 - i * 27, line, 22, INK, true));
+  y -= titleLines.length * 27 + 2;
+  text(MARGIN, y - 10, doc.subtitle, 10, LABEL);
+  y -= 26;
+  rect(MARGIN, y, CONTENT_W, 0.75, RULE);
+  y -= 22;
+  for (const line of wrap(doc.note, 10, true, CONTENT_W)) { text(MARGIN, y - 10, line, 10, INK, true); y -= 15; }
+  y -= 18;
+
+  if (doc.facts.length) {
+    const colW = CONTENT_W / doc.facts.length;
+    // Shrink the big dates (e.g. long CJK date strings) until each fits on one line.
+    const fitSize = value => { let size = 20; while (size > 12 && wrap(value, size, true, colW - 22).length > 1) size -= 1; return size; };
+    const cols = doc.facts.map(f => { const size = fitSize(f.value);
+      return {f, size, labelLines:wrap(f.label, 9.5, false, colW - 22), valueLines:wrap(f.value, size, true, colW - 22)}; });
+    const lines = Math.max(...cols.map(c => c.labelLines.length));
+    const height = lines * 13 + Math.max(...cols.map(c => c.valueLines.length)) * 26 + 6;
+    need(height + 20);
+    cols.forEach((c, i) => {
+      const x = MARGIN + i * colW + (i ? 14 : 0);
+      c.labelLines.forEach((line, n) => text(x, y - 10 - n * 13, line, 9.5, LABEL));
+      c.valueLines.forEach((line, n) => text(x, y - lines * 13 - 20 - n * 26, line, c.size, PURPLE, true));
+      if (i) dot(MARGIN + i * colW, y - height / 2 + 4, 1.6, RULE);
+    });
+    y -= height + 20;
+  }
+  if (doc.status) {
+    need(30);
+    tick(MARGIN, y - 14, PURPLE);
+    text(MARGIN + 18, y - 12, doc.status, 12, INK, true);
+    y -= 38;
+  }
+
+  for (const section of doc.sections) {
+    const laid = section.rows.map(([label, value]) => {
+      const labelLines = wrap(label, 10.5, false, LABEL_W - 14);
+      const items = [].concat(value), bullets = Array.isArray(value);
+      const valueLines = items.flatMap(item => wrap(item, 11, false, VALUE_W - (bullets ? 12 : 0)).map((line, i) => ({line, bullet:bullets && i === 0, indent:bullets})));
+      return {labelLines, valueLines, height:Math.max(labelLines.length, valueLines.length) * 16 + 10};
+    });
+    need(38 + laid[0].height);
+    text(MARGIN, y - 12, section.title, 12, PURPLE, true);
+    rect(MARGIN, y - 20, CONTENT_W, 0.75, RULE);
+    y -= 36;
+    for (const row of laid) {
+      if (y - row.height < BOTTOM) newPage();
+      row.labelLines.forEach((line, i) => text(MARGIN, y - 11 - i * 16, line, 10.5, LABEL));
+      row.valueLines.forEach(({line, bullet, indent}, i) => {
+        if (bullet) text(VALUE_X, y - 11 - i * 16, '•', 11, PURPLE, true);
+        text(VALUE_X + (indent ? 12 : 0), y - 11 - i * 16, line, 11, INK);
+      });
+      y -= row.height;
+    }
+    y -= 16;
+  }
+
+  const total = pages.length;
+  const pageLabelWidth = Math.max(...pages.map((_, i) => width(doc.footer(i + 1, total), 9, false)));
+  const footerLines = wrap(doc.footerLeft, 8, false, CONTENT_W - pageLabelWidth - 20);
+  pages.forEach((items, i) => {
+    page = items;
+    rect(MARGIN, 58, CONTENT_W, 0.75, RULE);
+    footerLines.forEach((line, n) => text(MARGIN, 46 - n * 11, line, 8, MUTED));
+    const label = doc.footer(i + 1, total);
+    text(RIGHT - width(label, 9, false), 46, label, 9, MUTED);
+  });
+
+  const rgb = hex => [1, 3, 5].map(n => (parseInt(hex.slice(n, n + 2), 16) / 255).toFixed(3)).join(' ');
+  const objs = [];
+  const add = s => { objs.push(s); return objs.length; };
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PLACEHOLDER'); add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'); add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  for (const items of pages) {
+    let resources = '/Font << /F1 3 0 R /F2 4 0 R >>';
+    let image = '';
+    if (ctx) {
+      const scale = 2;
+      canvas.width = PAGE_W * scale;
+      canvas.height = PAGE_H * scale;
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+      for (const item of items) {
+        if (item.k === 'rect') {
+          ctx.fillStyle = item.fill; ctx.fillRect(item.x, PAGE_H - item.y - item.h, item.w, item.h);
+        } else if (item.k === 'path') {
+          ctx.beginPath(); ctx.strokeStyle = item.color; ctx.lineWidth = item.lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          for (const [op, ...n] of item.ops) {
+            const p = n.map((v, i) => i % 2 ? PAGE_H - v : v);
+            if (op === 'm') ctx.moveTo(...p); else if (op === 'l') ctx.lineTo(...p); else ctx.bezierCurveTo(...p);
+          }
+          if (item.close) ctx.closePath();
+          ctx.stroke();
+        } else {
+          ctx.font = font(item.size, item.bold);
+          ctx.fillStyle = item.color;
+          ctx.fillText(item.t, item.x, PAGE_H - item.y);
+        }
+      }
+      const jpeg = atob(canvas.toDataURL('image/jpeg', 0.95).split(',')[1]);
+      const data = Array.from(jpeg, c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('') + '>';
+      const picture = add(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height}
+        /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length ${data.length} >>\nstream\n${data}\nendstream`);
+      resources += ` /XObject << /PageImage ${picture} 0 R >>`;
+      image = `q ${PAGE_W} 0 0 ${PAGE_H} 0 0 cm /PageImage Do Q\n`;
+    }
+    const content = image + items.map(item => {
+      if (item.k === 'rect') return ctx ? '' : `${rgb(item.fill)} rg ${item.x} ${item.y} ${item.w} ${item.h} re f`;
+      if (item.k === 'path') {
+        if (ctx) return '';
+        const ops = item.ops.map(([op, ...n]) => `${n.map(v => v.toFixed(2)).join(' ')} ${op}`).join(' ');
+        return `${rgb(item.color)} RG ${item.lw} w 1 J 1 j ${ops} ${item.close ? 'h ' : ''}S`;
+      }
+      const placement = `BT /F${item.bold ? 2 : 1} ${item.size} Tf ${item.x.toFixed(1)} ${item.y.toFixed(1)} Td`;
+      if (!ctx) {
+        const hex = Array.from(item.t, c => byte(c).toString(16).padStart(2, '0')).join('');
+        return `${rgb(item.color)} rg ${placement} <${hex}> Tj ET`;
+      }
+      // ActualText keeps the original Unicode available for selection and search.
+      const unicode = item.t.split('').map(c => c.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+      const placeholders = '78'.repeat(item.t.length);
+      return `/Span << /ActualText <FEFF${unicode}> >> BDC ${placement} 3 Tr <${placeholders}> Tj ET EMC`;
+    }).join('\n');
+    const c = add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << ${resources} >> /Contents ${c} 0 R >>`));
+  }
+  objs[1] = `<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`;
+  let out = '%PDF-1.4\n'; const off = [];
+  objs.forEach((o, i) => { off.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const x = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, c => c.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function downloadPdf() {
+  const b = g('benefits_and_work') || {}, p = g('patient') || {}, s = g('hospital_stay') || {}, dr = g('healthcare_provider') || {};
+  const pdfDate = value => fmtDate(value) ?? value;
+  const admitted = isoDate(s.admission_date), left = isoDate(s.discharge_date);
+  const stayDays = admitted && left && left >= admitted ? String(Math.round((left - admitted) / 86400000)) : null;
+  const facts = [
+    [t('pdfSince'), b.unable_to_work === true ? fmtDate(s.admission_date) : null],
+    [t('pdfUntil'), fmtDate(b.documented_until)],
+    [t('pdfConfirmed'), fmtDate(g('letter.date'))]
+  ].filter(([, value]) => hasLetterValue(value)).map(([label, value]) => ({label, value}));
+  const status = typeof b.unable_to_work === 'boolean' ? t(b.unable_to_work ? 'pdfUnable' : 'pdfAble') : null;
+  const section = (title, fields) => ({title:t(title), rows:fields.filter(([, value]) => hasLetterValue(value)).map(([key, value]) => [t(key), value])});
+  const sections = [
+    section('pdfSecInsurance', [['insurer', g('patient.insurance.insurer')], ['insuranceNumber', g('patient.insurance.insurance_number')]]),
+    section('patient', [['name', p.name], ['birthDate', pdfDate(p.date_of_birth)], ['address', p.address]]),
+    section('stay', [['hospital', s.hospital], ['department', s.department], ['admission', pdfDate(s.admission_date)], ['leftHospital', pdfDate(s.discharge_date)], ['lengthOfStay', stayDays]]),
+    section('pdfSecDetails', [['details', b.certificate_details],
+      ['benefitsProvided', (benefits => benefits.length ? benefits : null)(arr(b.benefits_provided).filter(hasLetterValue))]]),
+    section('pdfSecContact', [['doctor', dr.responsible_doctor], ['department', dr.department], ['phone', dr.telephone], ['address', dr.address]])
+  ].filter(item => item.rows.length);
+  const doc = {
+    title:t('pdfTitle'), subtitle:t('pdfSubtitle'), note:t('pdfNote'), facts, status, sections,
+    footerLeft:t('pdfFooter', {date:new Intl.DateTimeFormat(locale()).format(new Date())}),
+    footer:(page, total) => t('pdfPage', {page, total})
+  };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(makePdf(doc)); a.download = 'sick-note-summary.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast(t('pdfDownloaded'));
+}
+
+for (const id of ['letterTheme', 'guidedTheme', 'jsonTheme', 'gateTheme']) {
+  $(id).innerHTML = icon('moon') + icon('sun');
+}
+const letterLanguage = $('letter').querySelector?.('[data-open-language]');
+$('guidedLanguage').innerHTML = icon('globe');
+$('gateLanguage').innerHTML = icon('globe');
+$('guidedBack').innerHTML = icon('left');
+$('guideCharacter').innerHTML = character('guide');
+$('importantCharacter').innerHTML = character('important');
+$('deeperCharacter').innerHTML = character('deeper');
+guideMotion?.addEventListener('change', () => {
+  if (screen === 'guide') finishGuide();
+});
+if (letterLanguage) letterLanguage.innerHTML = icon('globe');
+
+function renderLanguageControls() {
+  if (letterLanguage) letterLanguage.title = t('language');
+  const options = languageCodes.map(code => `<button type="button" class="btn secondary"
+    data-language="${code}" lang="${code}" aria-pressed="${language === code}">${LANGUAGES[code].name}</button>`).join('');
+  $('guidedLanguage').title = t('language');
+  $('gateLanguage').title = t('language');
+  $('languageOptions').innerHTML = $('letterLanguageOptions').innerHTML =
+    $('guidedLanguageOptions').innerHTML = $('gateLanguageOptions').innerHTML = options;
+  $('prev').innerHTML = icon('left') + ' ' + t('back');
+  $('next').innerHTML = t('next') + ' ' + icon('right');
+  $('btnUpload').innerHTML = icon('camera') + ' ' + t('scanMyLetter');
+  $('jsonInstructions').innerHTML = t('jsonInstructions', {extraction:'<code>extraction</code>', data:'<code>data</code>'});
+}
+
+languageListeners.push(() => {
+  stopReading();
+  clearTimeout(toastTimer);
+  $('toast').classList.remove('show');
+  $('toast').textContent = '';
+  $('jsonErr').textContent = '';
+  renderLanguageControls();
+  render();
+  if (!gate.hidden) drawGate();
+});
+renderLanguageControls();
+
+if (params.get('demo') === '1') setEnv(structuredClone(window.SAMPLE_ENVELOPE));
+else { render(); openGate('welcome'); }
+</script>
+</body>
+</html>
