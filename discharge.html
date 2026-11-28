@@ -1479,22 +1479,51 @@ function drawGate() {
     gateBody.innerHTML = `<div class="gate-body"><h2>${t('notSaved')}</h2><p>${t('wrongBody')}</p><div class="gspacer"></div><button class="gbtn" data-g="scan">${t('rescan')}</button><button class="gbtn alt" data-g="cancel">${t('cancel')}</button></div>`;
   }
 }
-async function extractBlob(blob, name) {
+// Backend contract: prefer the asynchronous job API (POST /api/jobs, then poll GET /api/jobs/{id}),
+// which avoids gateway timeouts on long multi-page letters. Fall back to POST /api/extract when the
+// backend has no job API (404/405) or answers the job request with a finished extraction directly.
+const JOB_POLL_MS = 1500, JOB_TIMEOUT_MS = 6 * 60 * 1000, JOB_BUSY_RETRIES = 3;
+async function backendRequest(url, options) {
   let r;
-  try {
-    r = await fetch(`${apiBase}/api/extract?filename=${encodeURIComponent(name)}`, {
-      method: 'POST', body: blob, headers: {'Content-Type': blob.type || 'application/octet-stream'}
-    });
-  } catch {
-    throw new InterfaceError('networkError');
-  }
+  try { r = await fetch(url, options); } catch { throw new InterfaceError('networkError'); }
   const body = await r.json().catch(() => null);
-  if (!r.ok) {
-    const detail = body?.detail;
-    if (detail) throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
-    throw new InterfaceError('serverError', {status:r.status});
+  return {r, body};
+}
+function backendError(r, body) {
+  const detail = body?.detail ?? body?.error;
+  if (detail) return new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+  return new InterfaceError('serverError', {status:r.status});
+}
+async function extractBlob(blob, name) {
+  const query = `filename=${encodeURIComponent(name)}`;
+  const upload = {method: 'POST', body: blob, headers: {'Content-Type': blob.type || 'application/octet-stream'}};
+  let submitted;
+  for (let attempt = 0; ; attempt++) {
+    submitted = await backendRequest(`${apiBase}/api/jobs?${query}`, upload);
+    if (submitted.r.status !== 503 || attempt >= JOB_BUSY_RETRIES) break;
+    const wait = Math.min(15, Number(submitted.r.headers?.get?.('Retry-After')) || 5);
+    await new Promise(resolve => setTimeout(resolve, wait * 1000));
   }
-  return normalizeExtraction(body, 'server');
+  const {r, body} = submitted;
+  // Fall back only when the job route itself is missing (FastAPI's default 404 "Not Found" or 405),
+  // not when the job API answered with a real error such as an unknown schema.
+  if (r.status === 405 || (r.status === 404 && (!body || body.detail === 'Not Found'))) {
+    const direct = await backendRequest(`${apiBase}/api/extract?${query}`, upload);
+    if (!direct.r.ok) throw backendError(direct.r, direct.body);
+    return normalizeExtraction(direct.body, 'server');
+  }
+  if (!r.ok) throw backendError(r, body);
+  if (!body?.job_id) return normalizeExtraction(body, 'server');
+  const statusUrl = `${apiBase}/api/jobs/${encodeURIComponent(body.job_id)}`;
+  const started = Date.now();
+  while (Date.now() - started < JOB_TIMEOUT_MS) {
+    await new Promise(resolve => setTimeout(resolve, JOB_POLL_MS));
+    const poll = await backendRequest(statusUrl, {method: 'GET', headers: {Accept: 'application/json'}});
+    if (!poll.r.ok) throw backendError(poll.r, poll.body);
+    if (poll.body?.status === 'succeeded' && poll.body.result) return normalizeExtraction(poll.body.result, 'server');
+    if (poll.body?.status === 'failed') throw backendError(poll.r, {error: poll.body.error});
+  }
+  throw new InterfaceError('networkError');
 }
 function imagesToPdf(images) {
   const parts = ['%PDF-1.4\n'];
